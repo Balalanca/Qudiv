@@ -1,28 +1,27 @@
 #pragma once
-
-#include <vector>
 #include <cstddef>
+#include <span>
+#include <vector>
 
 namespace qudiv {
 
-	class QuantumRegister {
+// Describes the tensor factors. Subsystem zero is the most significant digit.
+class QuantumRegister {
+public:
+    explicit QuantumRegister(std::vector<std::size_t> dims);
+    std::size_t size() const noexcept { return dimensions_.size(); }
+    std::size_t dimension(std::size_t target) const { return dimensions_.at(target); }
+    std::size_t stride(std::size_t target) const { return strides_.at(target); }
+    std::size_t total_dimension() const noexcept { return total_; }
 
-	private:
+    std::size_t flat_index(std::span<const std::size_t> digits) const;
+    std::size_t coordinate(std::size_t flat, std::size_t target) const;
+    void coordinates(std::size_t flat, std::span<std::size_t> output) const;
 
-		std::vector<std::size_t> dimensions;
-		std::size_t total_dimension_;
-		std::size_t dimensions_check() const;
-	
+private:
+    std::vector<std::size_t> dimensions_;
+    std::vector<std::size_t> strides_;
+    std::size_t total_ = 1;
+};
 
-	public:
-
-		QuantumRegister(std::vector<std::size_t> dims);
-
-		std::size_t size() const;
-		
-		std::size_t dimension(std::size_t index) const;
-
-		std::size_t total_dimension() const;
-
-	};
-}
+} // namespace qudiv
