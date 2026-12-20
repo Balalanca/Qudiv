@@ -4,7 +4,7 @@
 
 
 namespace qudiv {
-	StateVector::StateVector(const QuantumRegister& reg, std::vector<std::complex<double>> amplitudes) : reg(reg), amplitudes(std::move(amplitudes)) {
+	StateVector::StateVector(const QuantumRegister& reg, std::vector<std::complex<double>> amplitudes) : amplitudes(std::move(amplitudes)), reg(reg) {
 		check_normalization();
 	}
 

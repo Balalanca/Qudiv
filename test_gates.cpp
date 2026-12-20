@@ -6,6 +6,7 @@
 #include <stdexcept>
 #include <string>
 
+#include "test_utils.hpp"
 #include "QuantumRegister.hpp"
 #include "StateVector.hpp"
 #include "XGate.hpp"
@@ -16,21 +17,7 @@ namespace qudiv::testing {
 
     void testGates() {
 
-        int passed = 0;
-        int failed = 0;
         const double tolerance = 1e-9;
-
-        auto check = [&](bool condition, const std::string& name) {
-            if (condition) {
-                std::cout << "[PASS] " << name << '\n';
-                ++passed;
-            }
-            else {
-                std::cout << "[FAIL] " << name << '\n';
-                ++failed;
-            }
-            };
-
         auto close = [&](std::complex<double> actual,
             std::complex<double> expected) {
                 return std::abs(actual - expected) < tolerance;
@@ -548,14 +535,5 @@ namespace qudiv::testing {
 
             check(threw, "F invalid target");
         }
-
-
-
-
-        std::cout << "\n===== GATE TEST RESULTS =====\n";
-        std::cout << "Passed: " << passed << '\n';
-        std::cout << "Failed: " << failed << '\n';
-        std::cout << "Total:  " << passed + failed << '\n';
     }
-
-} // namespace qudiv
+} // namespace qudiv::testing
