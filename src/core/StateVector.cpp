@@ -1,4 +1,4 @@
-#include "StateVector.hpp"
+#include <qudiv/core/StateVector.hpp>
 #include <cmath>
 #include <utility>
 

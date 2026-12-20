@@ -1,4 +1,5 @@
-#include "Gate.hpp"
+#pragma once
+#include <qudiv/gates/Gate.hpp>
 
 namespace qudiv {
 

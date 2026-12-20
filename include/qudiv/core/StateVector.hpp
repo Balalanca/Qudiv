@@ -3,7 +3,7 @@
 #include <vector>
 #include <cstddef>
 #include <complex>
-#include "QuantumRegister.hpp"
+#include <qudiv/core/QuantumRegister.hpp>
 
 namespace qudiv {
 

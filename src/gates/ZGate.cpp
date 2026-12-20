@@ -1,4 +1,4 @@
-#include "ZGate.hpp"
+#include <qudiv/gates/ZGate.hpp>
 #include <numbers>
 
 namespace qudiv {

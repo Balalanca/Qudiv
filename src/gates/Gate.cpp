@@ -1,4 +1,4 @@
-#include "Gate.hpp"
+#include <qudiv/gates/Gate.hpp>
 
 namespace qudiv {
 

@@ -1,5 +1,5 @@
 #include <utility>
-#include "QuantumRegister.hpp"
+#include <qudiv/core/QuantumRegister.hpp>
 #include <stdexcept>
 #include <limits>
 

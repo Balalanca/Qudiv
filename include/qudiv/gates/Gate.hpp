@@ -1,6 +1,6 @@
 #pragma once
 
-#include "StateVector.hpp"
+#include <qudiv/core/StateVector.hpp>
 
 
 namespace qudiv {

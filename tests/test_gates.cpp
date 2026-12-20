@@ -7,11 +7,11 @@
 #include <string>
 
 #include "test_utils.hpp"
-#include "QuantumRegister.hpp"
-#include "StateVector.hpp"
-#include "XGate.hpp"
-#include "ZGate.hpp"
-#include "FGate.hpp"
+#include <qudiv/core/QuantumRegister.hpp>
+#include <qudiv/core/StateVector.hpp>
+#include <qudiv/gates/XGate.hpp>
+#include <qudiv/gates/ZGate.hpp>
+#include <qudiv/gates/FGate.hpp>
 
 namespace qudiv::testing {
 

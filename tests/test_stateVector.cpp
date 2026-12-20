@@ -1,6 +1,6 @@
 
-#include "QuantumRegister.hpp"
-#include "StateVector.hpp"
+#include <qudiv/core/QuantumRegister.hpp>
+#include <qudiv/core/StateVector.hpp>
 #include "test_utils.hpp"
 
 #include <complex>
