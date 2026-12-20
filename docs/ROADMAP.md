@@ -1,0 +1,87 @@
+# Qudiv development roadmap
+
+Checked items describe implemented work. The current review covers Phase 2 only. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
+
+## 1. Mathematical foundations · complete
+
+- [x] Define mixed registers with overflow checks and normalized pure states.
+- [x] Implement local generalized X, Z and positive Fourier.
+- [x] Establish 100 baseline numerical and validation checks.
+
+## 2. Core architecture and engineering foundations · implemented, in review
+
+- [x] Separate public headers, implementation, tests, documentation and examples.
+- [x] Build, export, install and consume the C++20 package.
+- [x] Centralize mixed-radix indexing and protect state storage.
+- [x] Validate ordered targets and share local traversal.
+- [x] Exercise original tests, independent references, failure propagation and cross-platform CI.
+- [x] Record conventions, migration and the [handoff](CHECKPOINT.md).
+- [ ] Author review and merge.
+
+## 3. Generalized quantum gate system · next, planned
+
+- [ ] Specify local operator dimensions, parameter domains and adjoint semantics.
+- [ ] Derive power and inverse identities for X, Z and F with the documented signs.
+- [ ] Define validation rules for additional local unitary matrices before implementing them.
+- [ ] Compare each extension with explicit small matrices and inverse round trips.
+
+## 4. Multi-qudit and entangling operations · planned
+
+- [ ] Define control and target roles and compatible dimensions.
+- [ ] Derive controlled addition, its inverse and nonadjacent traversal.
+- [ ] Validate spectator digits and entanglement on small registers.
+
+## 5. Quantum circuit abstraction · planned
+
+- [ ] Decide operation ownership, register shape checks and sequencing.
+- [ ] Implement execution and composition with direct-application reference tests.
+
+## 6. Quantum measurement and probability · planned
+
+- [ ] Derive exact marginal probabilities and output ordering.
+- [ ] Add seeded sampling and partial collapse with zero-probability safeguards.
+- [ ] Check normalization and distribution error statistically.
+
+## 7. Entanglement and quantum-state analysis · planned
+
+- [ ] Construct generalized Bell and GHZ references and define fidelity conventions.
+- [ ] Derive density matrices, partial trace and reduced states.
+- [ ] Check Schmidt spectra and entropy against analytic examples.
+
+## 8. Quantum information protocols · planned
+
+- [ ] Implement standard, higher-dimensional and multipartite dense coding.
+- [ ] Derive standard and generalized teleportation corrections.
+- [ ] Select small algorithms with independent expected outputs.
+
+## 9. Scientific and mathematical validation · planned
+
+- [ ] Freeze a provenance-labelled manifest of the thesis reconstruction's 214 ideal cases.
+- [ ] Reproduce each case with Qudiv and compare against independent results.
+- [ ] Publish discrepancies, tolerance studies and reproducibility instructions separately from historical hardware results.
+
+## 10. Performance engineering · planned
+
+- [ ] Benchmark memory, locality and throughput across dimensions and target positions.
+- [ ] Profile before optimizing, then recheck numerical error and regressions.
+
+## 11. Python bindings · planned
+
+- [ ] Specify ownership, exceptions and NumPy layout for safe state exchange.
+- [ ] Test C++ parity and reproducible Jupyter and Colab examples.
+
+## 12. Qiskit interoperability · planned
+
+- [ ] Document supported encodings, tensor order and unsupported shapes.
+- [ ] Validate conversions and gate semantics on the common subset.
+
+## 13. Documentation, packaging and public release · planned
+
+- [ ] Review API stability, licensing and platform requirements with the author.
+- [ ] Publish installation guides, API reference and reproducible tutorials.
+- [ ] Test clean package installations before tagging v1.0.0.
+
+## Optional extensions beyond the milestones
+
+- [ ] Evaluate accelerated kernels only after profiling and precision studies.
+- [ ] Consider additional framework adapters where a faithful mapping exists.
