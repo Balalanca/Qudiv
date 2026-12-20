@@ -72,4 +72,6 @@ ctest --test-dir build/use --output-on-failure
 
 [Conventions](docs/CONVENTIONS.md) · [Architecture and validation checkpoint](docs/CHECKPOINT.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
 
-No licence has been selected. Distribution terms require the author's decision.
+## Licence
+
+Qudiv is distributed under the [MIT License](LICENSE). Copyright © 2026 Victor Militaru.

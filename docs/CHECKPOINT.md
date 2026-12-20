@@ -1,6 +1,6 @@
 # Phase 2 handoff
 
-The implementation is ready for review on `codex/phase-02-core-architecture`. No merge, licence choice or release is implied. Start a continuation by checking `git status -sb`, the latest commit, [conventions](CONVENTIONS.md) and [roadmap](ROADMAP.md).
+Phase 2 is merged into `main` under the [MIT License](../LICENSE). No release has been tagged for this milestone. Start a continuation by checking `git status -sb`, the latest commit, [conventions](CONVENTIONS.md) and [roadmap](ROADMAP.md).
 
 ## Audit and baseline
 
@@ -36,6 +36,6 @@ Failure control performed in an isolated source copy only. In test_gates.cpp the
 
 ## Review boundary
 
-All twelve Phase 2 engineering steps are implemented. The branch awaits author review. No licence is present. Select terms before public distribution. There are no performance claims, deep-circuit error guarantees, controls, measurements, circuits, protocols or language bindings. See the [precision policy](CONVENTIONS.md).
+All twelve Phase 2 engineering steps are implemented. There are no performance claims, deep-circuit error guarantees, controls, measurements, circuits, protocols or language bindings. See the [precision policy](CONVENTIONS.md).
 
 Next is Phase 3, generalized quantum gate system, only on explicit approval. Begin with a written specification of local powers, inverses, parameter domains and dimension validation. Preserve the positive Fourier sign and use independent reference matrices. Leave controlled operations for Phase 4.

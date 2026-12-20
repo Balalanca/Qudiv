@@ -1,6 +1,6 @@
 # Qudiv development roadmap
 
-Checked items describe implemented work. The current review covers Phase 2 only. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
+Checked items describe implemented work. Phase 2 is complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
 
 ## 1. Mathematical foundations · complete
 
@@ -8,7 +8,7 @@ Checked items describe implemented work. The current review covers Phase 2 only.
 - [x] Implement local generalized X, Z and positive Fourier.
 - [x] Establish 100 baseline numerical and validation checks.
 
-## 2. Core architecture and engineering foundations · implemented, in review
+## 2. Core architecture and engineering foundations · complete
 
 - [x] Separate public headers, implementation, tests, documentation and examples.
 - [x] Build, export, install and consume the C++20 package.
@@ -16,7 +16,7 @@ Checked items describe implemented work. The current review covers Phase 2 only.
 - [x] Validate ordered targets and share local traversal.
 - [x] Exercise original tests, independent references, failure propagation and cross-platform CI.
 - [x] Record conventions, migration and the [handoff](CHECKPOINT.md).
-- [ ] Author review and merge.
+- [x] Author review and merge.
 
 ## 3. Generalized quantum gate system · next, planned
 

@@ -54,3 +54,4 @@ install(EXPORT QudivTargets NAMESPACE Qudiv:: DESTINATION ${package_dir})
 configure_package_config_file(cmake/QudivConfig.cmake.in
     "${CMAKE_CURRENT_BINARY_DIR}/QudivConfig.cmake" INSTALL_DESTINATION ${package_dir})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/QudivConfig.cmake" DESTINATION ${package_dir})
+install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/Qudiv)

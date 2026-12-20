@@ -2,6 +2,7 @@
 
 ## Unreleased · Phase 2
 
+- Adopted the [MIT License](LICENSE) and included it in CMake installations.
 - Split the Visual Studio test application into a C++20 static library, tests and examples. Added install/export support and CI.
 - Fixed gate assertion aggregation and member initialization order. Added a Fourier header guard.
 - Centralized register indexing, validated state replacement, compensated norm measurement and ordered gate targets.
