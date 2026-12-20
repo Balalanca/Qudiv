@@ -1,0 +1,41 @@
+name: Build and test
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [Debug, Release]
+        platform:
+          - {os: windows-latest, cxx: cl}
+          - {os: ubuntu-latest, cxx: g++}
+          - {os: ubuntu-latest, cxx: clang++}
+          - {os: macos-latest, cxx: clang++}
+    runs-on: ${{ matrix.platform.os }}
+    env:
+      CXX: ${{ matrix.platform.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.config }} -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+      - run: cmake --build build --config ${{ matrix.config }} --parallel 2
+      - run: ctest --test-dir build -C ${{ matrix.config }} --output-on-failure --no-tests=error
+      - run: cmake --install build --prefix stage --config ${{ matrix.config }}
+      - name: Configure independent consumer
+        run: cmake -S tests/consumer -B consumer "-DCMAKE_PREFIX_PATH=${{ github.workspace }}/stage" -DCMAKE_BUILD_TYPE=${{ matrix.config }}
+      - run: cmake --build consumer --config ${{ matrix.config }}
+      - run: ctest --test-dir consumer -C ${{ matrix.config }} --output-on-failure --no-tests=error
+
+  sanitizers:
+    runs-on: ubuntu-latest
+    env:
+      CXX: clang++
+      CXXFLAGS: -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+      - run: cmake --build build --parallel 2
+      - run: ctest --test-dir build --output-on-failure --no-tests=error
