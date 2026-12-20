@@ -106,7 +106,7 @@ Higher-dimensional quantum systems offer an interesting framework for studying q
 
 This project builds upon topics explored during my undergraduate thesis at the University of Pavia:
 
-*Generalized Superdense Coding in Higher-Dimensional and Multipartite Quantum Systems.*
+[Generalized Superdense Coding in Higher-Dimensional and Multipartite Quantum Systems](https://github.com/Balalanca/Generalized-Superdense-Coding) · [Thesis PDF](https://github.com/Balalanca/Generalized-Superdense-Coding/blob/main/thesis/compiled.pdf)
 
 Qudiv extends these interests towards the development of a general-purpose numerical simulation framework.
 
