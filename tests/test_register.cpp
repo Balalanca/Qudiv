@@ -7,7 +7,7 @@
 
 namespace qudiv::testing {
 
-    void run_register_tests() {
+    void Suite::run_register_tests() {
 
         std::cout << "\n--- QuantumRegister Tests ---\n";
 

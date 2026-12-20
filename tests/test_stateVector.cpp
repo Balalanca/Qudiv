@@ -11,7 +11,7 @@
 
 namespace qudiv::testing {
 
-    void run_statevector_tests() {
+    void Suite::run_statevector_tests() {
 
         // ============================================
         // GROUP 1: DEFAULT STATE

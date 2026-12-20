@@ -15,7 +15,7 @@
 
 namespace qudiv::testing {
 
-    void testGates() {
+    void Suite::testGates() {
 
         const double tolerance = 1e-9;
         auto close = [&](std::complex<double> actual,
