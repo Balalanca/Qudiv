@@ -1,6 +1,6 @@
 
-#include "QuantumRegister.hpp"
-#include "StateVector.hpp"
+#include <qudiv/core/QuantumRegister.hpp>
+#include <qudiv/core/StateVector.hpp>
 #include "test_utils.hpp"
 
 #include <complex>
@@ -11,7 +11,7 @@
 
 namespace qudiv::testing {
 
-    void run_statevector_tests() {
+    void Suite::run_statevector_tests() {
 
         // ============================================
         // GROUP 1: DEFAULT STATE

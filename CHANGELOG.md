@@ -1,0 +1,13 @@
+# Changelog
+
+## Unreleased · Phase 2
+
+- Split the Visual Studio test application into a C++20 static library, tests and examples. Added install/export support and CI.
+- Fixed gate assertion aggregation and member initialization order. Added a Fourier header guard.
+- Centralized register indexing, validated state replacement, compensated norm measurement and ordered gate targets.
+- Reused local slices for X, Z and positive Fourier. Added reference checks and five examples.
+- See the [migration notes](docs/CHECKPOINT.md) for source compatibility.
+
+## Phase 1 baseline
+
+Register and pure-state foundations, local X/Z/F and 100 checks at e65e684.

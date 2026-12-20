@@ -1,0 +1,15 @@
+#include "test_utils.hpp"
+#include <string_view>
+
+int main(int argc, char** argv) {
+    qudiv::testing::Suite suite;
+    const std::string_view group = argc == 2 ? argv[1] : "all";
+    if (group == "all" || group == "legacy") {
+        suite.run_register_tests();
+        suite.run_statevector_tests();
+        suite.testGates();
+    }
+    if (group == "all" || group == "architecture") suite.architecture();
+    if (group == "all" || group == "reference") suite.reference();
+    return suite.result();
+}
