@@ -1,32 +1,37 @@
 #pragma once
-
-#include <vector>
-#include <cstddef>
-#include <complex>
 #include <qudiv/core/QuantumRegister.hpp>
+#include <complex>
 
 namespace qudiv {
 
-	class StateVector {
-	private:
-		std::vector<std::complex<double>> amplitudes;
-		QuantumRegister reg;
-		void check_normalization() const;
+class StateVector {
+public:
+    using Amplitude = std::complex<double>;
+    static constexpr double normalization_tolerance = 1e-12;
 
-	public:
-		StateVector(const QuantumRegister& reg);
-		
-		StateVector(const QuantumRegister& reg, std::vector<std::complex<double>> amplitudes);
+    explicit StateVector(const QuantumRegister& reg);
+    StateVector(const QuantumRegister& reg, const std::vector<Amplitude>& values);
+    StateVector(const StateVector&) = default;
+    StateVector(StateVector&&) noexcept = default;
+    StateVector& operator=(StateVector other) noexcept;
 
-		std::size_t size() const;
+    const QuantumRegister& getRegister() const noexcept { return reg_; }
+    std::size_t size() const noexcept { return data_.size(); }
+    const Amplitude& amplitude(std::size_t i) const { return data_.at(i); }
+    std::span<const Amplitude> amplitudes() const noexcept { return data_; }
+    double norm_squared() const noexcept;
 
-		std::complex<double> amplitude(std::size_t index) const;
+    void assign_amplitudes(); // Reset to the all-zero basis ket.
+    void assign_amplitudes(std::span<const Amplitude> values);
 
-		std::complex<double>& amplitude(std::size_t index);
+private:
+    QuantumRegister reg_;
+    std::vector<Amplitude> data_;
 
-		void assign_amplitudes();
+    friend class XGate;
+    friend class ZGate;
+    friend class FGate;
+    std::span<Amplitude> writable() noexcept { return data_; }
+};
 
-		const QuantumRegister& getRegister() const;
-	};
-
-}
+} // namespace qudiv

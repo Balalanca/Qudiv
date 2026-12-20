@@ -3,11 +3,12 @@
 
 namespace qudiv {
 
-	class XGate : public Gate {
+class XGate final : public Gate {
+public:
+    explicit XGate(std::size_t target) : Gate({target}) {}
 
-	public:
-		explicit XGate(std::size_t index);
-		void apply(StateVector& state) const override;
-	};
+private:
+    void apply_kernel(StateVector& state) const override;
+};
 
-}
+} // namespace qudiv
