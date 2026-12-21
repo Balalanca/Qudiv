@@ -1,6 +1,6 @@
 # Qudiv development roadmap
 
-Checked items describe implemented work. Phase 2 is complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
+Checked items describe implemented work. Phases 1–3 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
 
 ## 1. Mathematical foundations · complete
 
@@ -18,14 +18,19 @@ Checked items describe implemented work. Phase 2 is complete. Each subsequent ph
 - [x] Record conventions, migration and the [handoff](CHECKPOINT.md).
 - [x] Author review and merge.
 
-## 3. Generalized quantum gate system · next, planned
+## 3. Generalized quantum gate system · complete
 
-- [ ] Specify local operator dimensions, parameter domains and adjoint semantics.
-- [ ] Derive power and inverse identities for X, Z and F with the documented signs.
-- [ ] Define validation rules for additional local unitary matrices before implementing them.
-- [ ] Compare each extension with explicit small matrices and inverse round trips.
+- [x] Specify local operator dimensions, parameter domains and adjoint semantics.
+- [x] Derive power and inverse identities for X, Z and F with the documented signs.
+- [x] Define validation rules for additional local unitary matrices before implementing them.
+- [x] Compare each extension with explicit small matrices and inverse round trips.
 
-## 4. Multi-qudit and entangling operations · planned
+- [x] Implement signed X/Z, inverse Fourier, identity, diagonal and matrix operations.
+- [x] Add qubit conveniences, rejection tests, examples and [gate documentation](GATES.md).
+
+## 4. Multi-qudit and entangling operations · next, planned
+
+Start with generalized Controlled-SUM after explicit authorization.
 
 - [ ] Define control and target roles and compatible dimensions.
 - [ ] Derive controlled addition, its inverse and nonadjacent traversal.
@@ -67,7 +72,7 @@ Checked items describe implemented work. Phase 2 is complete. Each subsequent ph
 
 ## 11. Python bindings · planned
 
-- [ ] Specify ownership, exceptions and NumPy layout for safe state exchange.
+- [x] Specify ownership, exceptions and NumPy layout for safe state exchange.
 - [ ] Test C++ parity and reproducible Jupyter and Colab examples.
 
 ## 12. Qiskit interoperability · planned
