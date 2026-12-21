@@ -4,14 +4,18 @@ Qudiv is a C++20 statevector library for finite-dimensional quantum systems by V
 
 The motivation comes from my University of Pavia thesis [Generalized Superdense Coding in Higher-Dimensional and Multipartite Quantum Systems](https://github.com/Balalanca/Generalized-Superdense-Coding) ([PDF](https://github.com/Balalanca/Generalized-Superdense-Coding/blob/main/thesis/compiled.pdf)). The thesis uses generalized shift and phase operators to encode messages. Qudiv currently implements those local operators and the positive-exponent Fourier transform. Reproducing the reconstruction's 214 ideal cases remains a future validation goal.
 
-## Phase 2 · Core architecture
+## Phase 3 · Generalized single-subsystem gates
 
 - Checked mixed-radix indexing and metadata independent of state storage
 - Pure states in contiguous complex double precision, with validated initialization and replacement
-- Local X, Z and F on any valid target, including mixed registers
-- Installable static library, five [examples](examples) and CTest checks
+- Signed powers of X and Z, Fourier and its inverse, identity and configurable diagonal phases
+- Validated row-major local unitary matrices and owning adjoints
+- Qubit Y, H, S, T, phase and X/Y/Z rotations on dimension-two targets
+- Installable static library, eleven [examples](examples) and 5,565 numerical and API checks
 
 Storage scales with the product of dimensions. The direct Fourier kernel takes quadratic work per local slice. There is no circuit runner, controlled gate, measurement engine, protocol implementation or Python interface yet. Accuracy for large transforms and long sequences remains uncharacterized.
+
+See the [gate reference](docs/GATES.md) for definitions, adjoints, validation and the migration for custom subclasses. Try [signed powers](examples/powers.cpp), [Fourier inversion](examples/inverse_fourier.cpp), [phases](examples/phases.cpp), [user matrices](examples/matrix.cpp), [rotations](examples/rotations.cpp) and [mixed targets](examples/mixed_gates.cpp).
 
 ## Build and test
 

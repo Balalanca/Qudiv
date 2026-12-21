@@ -31,6 +31,8 @@ private:
     friend class XGate;
     friend class ZGate;
     friend class FGate;
+    friend class DiagonalGate;
+    friend class MatrixGate;
     std::span<Amplitude> writable() noexcept { return data_; }
 };
 

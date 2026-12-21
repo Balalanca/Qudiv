@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased · Phase 2
+## Unreleased · Phase 3
+
+- Added signed X/Z powers, inverse Fourier and owning adjoints. Custom Gate subclasses now require adjoint().
+- Added identity, phase vectors, validated row-major matrix gates and eight qubit factories.
+- Added six examples, installed-package checks and 4,553 assertions. See the [gate reference](docs/GATES.md).
+
+## Phase 2
 
 - Adopted the [MIT License](LICENSE) and included it in CMake installations.
 - Split the Visual Studio test application into a C++20 static library, tests and examples. Added install/export support and CI.

@@ -1,4 +1,28 @@
-# Phase 2 handoff
+# Phase 3 handoff · generalized local gates
+
+The branch `codex/phase-03-generalized-gates` started at clean main `dbbca2d`. Both remote and local main included Phase 2 commit `9db5e8a` via merge `a51ddfb`. The initial Release run reproduced all 1,012 assertions and five examples. No release is part of this phase.
+
+## Implementation and compatibility
+
+Read [GATES.md](GATES.md) for all signatures, examples, validation and complexity, and [CONVENTIONS.md](CONVENTIONS.md) for signs and basis order. XGate and ZGate now accept optional signed 64-bit powers. The shift follows permutation cycles. Integer residues and the adjoint flag keep even the minimum exponent safe. FGate retains its positive sign and negates it for the adjoint. IdentityGate validates its target. DiagonalGate and MatrixGate alone join the built-in friends with writable access. They share immutable coefficients across adjoints. Qubit factories use these two classes, so they cannot silently act on larger qudits. Local traversal and spectator order are unchanged.
+
+All built-ins implement Gate::adjoint() with independent unique ownership. External subclasses must now implement this pure virtual method. Rebuild consumers. Ordinary Phase 2 construction and application calls remain valid.
+
+## Validation
+
+MSVC x64 Debug and Release each passed 5,565 assertions (1,012 retained plus 4,553 in local_gates), 15/15 CTest entries (four suites and eleven examples) and a separate installed-package consumer (1/1). The six added examples are powers, inverse_fourier, phases, matrix, rotations and mixed_gates. The consumer uses installed headers and exercises the new symbols. The [CI workflow](../.github/workflows/ci.yml) gates integration on Windows, Linux, macOS and Linux sanitizers. Consult [run history](https://github.com/Balalanca/Qudiv/actions) for commit-specific results.
+
+Use the [README instructions](../README.md) for both builds, installation and the separate consumer. For detailed counts run `ctest --preset debug -V` and `ctest --preset release -V`. Run `build/release/qudiv_tests local_gates` for Phase 3 only (append .exe on Windows).
+
+The new suite uses a fixed seed, independently enumerated tensor rows, dimensions 2 through 7, each target position, complex Householder matrices with column phases, both inverse orders and explicit signs. Rejection tests compare the state exactly. No known failing cases in this scope. The tests do not establish precision at arbitrary dimension or depth. Dense validation is cubic in local dimension. The direct Fourier transform and matrix products use double-precision sums. No implicit renormalization is performed.
+
+## Next authorization boundary
+
+Phase 4 begins with generalized Controlled-SUM. First specify ordered control and target roles, the allowed dimensions, addition and inverse subtraction on basis digits, and nonadjacent spectator tests. Decide the mixed-dimension policy before coding. No controlled operation, circuit, measurement or protocol is included here.
+
+---
+
+# Historical Phase 2 handoff
 
 Phase 2 is merged into `main` under the [MIT License](../LICENSE). No release has been tagged for this milestone. Start a continuation by checking `git status -sb`, the latest commit, [conventions](CONVENTIONS.md) and [roadmap](ROADMAP.md).
 

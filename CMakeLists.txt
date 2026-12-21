@@ -17,7 +17,8 @@ endfunction()
 
 add_library(qudiv STATIC
     src/core/QuantumRegister.cpp src/core/StateVector.cpp
-    src/gates/Gate.cpp src/gates/XGate.cpp src/gates/ZGate.cpp src/gates/FGate.cpp)
+    src/gates/Gate.cpp src/gates/XGate.cpp src/gates/ZGate.cpp src/gates/FGate.cpp
+    src/gates/DiagonalGate.cpp src/gates/MatrixGate.cpp src/gates/Qubit.cpp)
 add_library(Qudiv::qudiv ALIAS qudiv)
 target_compile_features(qudiv PUBLIC cxx_std_20)
 target_include_directories(qudiv PUBLIC
@@ -28,16 +29,18 @@ qudiv_warnings(qudiv)
 if(QUDIV_BUILD_TESTS)
     enable_testing()
     add_executable(qudiv_tests tests/main.cpp tests/test_register.cpp
-        tests/test_stateVector.cpp tests/test_gates.cpp tests/architecture.cpp tests/reference.cpp)
+        tests/test_stateVector.cpp tests/test_gates.cpp tests/architecture.cpp tests/reference.cpp
+        tests/local_gates.cpp)
     target_link_libraries(qudiv_tests PRIVATE Qudiv::qudiv)
     qudiv_warnings(qudiv_tests)
-    foreach(group IN ITEMS legacy architecture reference)
+    foreach(group IN ITEMS legacy architecture reference local_gates)
         add_test(NAME ${group} COMMAND qudiv_tests ${group})
     endforeach()
 endif()
 
 if(QUDIV_BUILD_EXAMPLES)
-    foreach(example IN ITEMS mixed initialize shift_phase fourier local)
+    foreach(example IN ITEMS mixed initialize shift_phase fourier local
+            powers inverse_fourier phases matrix rotations mixed_gates)
         add_executable(${example} examples/${example}.cpp)
         target_link_libraries(${example} PRIVATE Qudiv::qudiv)
         qudiv_warnings(${example})

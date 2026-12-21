@@ -11,5 +11,6 @@ int main(int argc, char** argv) {
     }
     if (group == "all" || group == "architecture") suite.architecture();
     if (group == "all" || group == "reference") suite.reference();
+    if (group == "all" || group == "local_gates") suite.local_gates();
     return suite.result();
 }

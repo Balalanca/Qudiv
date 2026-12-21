@@ -34,3 +34,21 @@ $$
 The bound is absolute on squared norm. Compensated summation reduces loss of small terms. Accepted input is preserved. The zero ket is constructed exactly. Kernels do no automatic normalization or full scans. Measure drift explicitly with `norm_squared()` and check finiteness. Investigate excess drift against an independent reference before trusting results. No error bound is promised for arbitrary depth or dimensions. New matrix tests compare real and imaginary parts separately within $10^{-12}$. Original gate regressions retain the complex absolute tolerance $10^{-9}$.
 
 Two normalized kets related by one common factor $e^{i\theta}$ represent the same pure physical state. A relative phase between components can change interference. Comparing operator conventions therefore uses raw complex amplitudes even when a global phase would be physically irrelevant. To compare pure states physically one can instead check whether the magnitude of the inner product is close to one. This describes the criterion only.
+
+## Signed powers and adjoints
+
+Write $m,n$ as signed 64-bit integers. For a target of dimension $d$ reduce each to the unique residue in $[0,d)$. The adjoint uses the opposite residue. Never negate the minimum signed integer.
+
+$$
+X^m|j\rangle=|(j+m)\bmod d\rangle,\qquad
+Z^n|j\rangle=\omega^{nj}|j\rangle,\qquad
+Z^nX^m=\omega^{mn} X^mZ^n.
+$$
+
+For the forward Fourier sign above, $(F^\dagger)_{kj}=\omega^{-jk}/\sqrt{d}$. In $F^2$ the intermediate sum over roots of unity vanishes unless $j+k=0\pmod d$, giving digit reversal. Repeating reversal gives $F^4=I$.
+
+## Local data and rotations
+
+Angles are finite radians. Diagonal entries are $e^{i\theta_j}$. A row-major matrix acts as $b_k=\sum_j U_{kj}a_j$ on each spectator slice. The adjoint conjugates and transposes. Validation requires finite entries and finite column inner products with $\max_{i,j}|(U^\dagger U-I)_{ij}|\le 10^{-12}$. This entrywise absolute bound is independent of the state normalization check. It is not a bound on accumulated evolution error. Phase 3 reference tests compare complex differences by magnitude within $10^{-12}$ and check known scalar factors explicitly.
+
+For qubits, $R_a(\theta)=\exp(-i\theta\sigma_a/2)$. A full turn produces $-I$ and two turns produce $I$. The relation $P(\theta)=e^{i\theta/2}R_z(\theta)$ preserves probabilities but changes the overall phase. See the [gate reference](GATES.md).
