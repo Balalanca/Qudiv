@@ -16,6 +16,7 @@ static_assert(std::is_same_v<decltype(std::declval<StateVector&>().amplitudes())
 // Tests dispatch only. No multi-qudit transformation is implemented.
 struct Probe final : Gate {
     explicit Probe(Digits targets) : Gate(std::move(targets)) {}
+    std::unique_ptr<Gate> adjoint() const override { return std::make_unique<Probe>(*this); }
     mutable bool called = false;
     void apply_kernel(StateVector&) const override { called = true; }
 };

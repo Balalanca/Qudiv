@@ -1,4 +1,5 @@
 #pragma once
+#include <memory>
 #include <qudiv/core/StateVector.hpp>
 
 namespace qudiv {
@@ -7,6 +8,7 @@ class Gate {
 public:
     virtual ~Gate() = default;
     std::span<const std::size_t> targets() const noexcept { return targets_; }
+    [[nodiscard]] virtual std::unique_ptr<Gate> adjoint() const = 0;
     void apply(StateVector& state) const;
 
 protected:
