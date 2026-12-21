@@ -18,7 +18,7 @@ endfunction()
 add_library(qudiv STATIC
     src/core/QuantumRegister.cpp src/core/StateVector.cpp
     src/gates/Gate.cpp src/gates/XGate.cpp src/gates/ZGate.cpp src/gates/FGate.cpp
-    src/gates/DiagonalGate.cpp src/gates/MatrixGate.cpp)
+    src/gates/DiagonalGate.cpp src/gates/MatrixGate.cpp src/gates/Qubit.cpp)
 add_library(Qudiv::qudiv ALIAS qudiv)
 target_compile_features(qudiv PUBLIC cxx_std_20)
 target_include_directories(qudiv PUBLIC
