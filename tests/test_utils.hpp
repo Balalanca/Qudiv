@@ -51,6 +51,7 @@ public:
     void testGates();
     void architecture();
     void reference();
+    void local_gates();
 
     int result() const {
         std::cout << "Passed: " << passed << " Failed: " << failed << '\n';

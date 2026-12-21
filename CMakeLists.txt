@@ -29,10 +29,11 @@ qudiv_warnings(qudiv)
 if(QUDIV_BUILD_TESTS)
     enable_testing()
     add_executable(qudiv_tests tests/main.cpp tests/test_register.cpp
-        tests/test_stateVector.cpp tests/test_gates.cpp tests/architecture.cpp tests/reference.cpp)
+        tests/test_stateVector.cpp tests/test_gates.cpp tests/architecture.cpp tests/reference.cpp
+        tests/local_gates.cpp)
     target_link_libraries(qudiv_tests PRIVATE Qudiv::qudiv)
     qudiv_warnings(qudiv_tests)
-    foreach(group IN ITEMS legacy architecture reference)
+    foreach(group IN ITEMS legacy architecture reference local_gates)
         add_test(NAME ${group} COMMAND qudiv_tests ${group})
     endforeach()
 endif()
