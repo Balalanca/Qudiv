@@ -39,7 +39,8 @@ if(QUDIV_BUILD_TESTS)
 endif()
 
 if(QUDIV_BUILD_EXAMPLES)
-    foreach(example IN ITEMS mixed initialize shift_phase fourier local)
+    foreach(example IN ITEMS mixed initialize shift_phase fourier local
+            powers inverse_fourier phases matrix rotations mixed_gates)
         add_executable(${example} examples/${example}.cpp)
         target_link_libraries(${example} PRIVATE Qudiv::qudiv)
         qudiv_warnings(${example})
