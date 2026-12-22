@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased · Phase 3
+## Unreleased · Phase 4
+
+- Added generalized CSUM and its inverse, mixed addition, controlled phase and equal-dimensional SWAP.
+- Extended MatrixGate with ordered joint targets and a single explicit control condition.
+- Added a qutrit entanglement example, an installed consumer check and 3,516 assertions.
+
+## Phase 3
 
 - Added signed X/Z powers, inverse Fourier and owning adjoints. Custom Gate subclasses now require adjoint().
 - Added identity, phase vectors, validated row-major matrix gates and eight qubit factories.

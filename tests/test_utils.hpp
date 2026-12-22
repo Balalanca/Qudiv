@@ -52,6 +52,7 @@ public:
     void architecture();
     void reference();
     void local_gates();
+    void multi_qudit();
 
     int result() const {
         std::cout << "Passed: " << passed << " Failed: " << failed << '\n';

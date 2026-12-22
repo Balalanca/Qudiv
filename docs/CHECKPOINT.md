@@ -1,4 +1,18 @@
-# Phase 3 handoff · generalized local gates
+# Phase 4 handoff · multi-qudit operations
+
+Completed 2026-12-22 local time from main `860247e` on `codex/phase-04-multi-qudit`. Resolve the implementation SHA with `git log -1 --format=%H --grep="^feat: add controlled, entangling and general multi-qudit operations"`. Check the [CI history](https://github.com/Balalanca/Qudiv/actions) at that SHA for verification on Windows, Linux and macOS and Linux ASan/UBSan. Integration requires a passing branch run. MIT unchanged. No pending release authorization has been assumed.
+
+## Implementation and validation
+
+Read [joint conventions](CONVENTIONS.md#joint-operations) and [gate reference](GATES.md#multi-qudit-operations). CSUM shares the X permutation kernel and implements inverse subtraction. Equal-radix checks guard CSUM and SWAP. Mixed addition is explicit. Controlled phase uses the target radix. MatrixGate generalizes row-major validation to the joint dimension. Ordered offsets gather nonadjacent inputs and a slice buffer delays writes until all outputs are known. One optional equality control shares the immutable operator. No dense controlled expansion or change to public amplitude access.
+
+MSVC x64 Release baseline passed 5,565 assertions. Debug and Release with warnings as errors each passed 9,081 assertions, 17/17 CTest entries (five suites and twelve examples) and the separate installed consumer (1/1). Follow the [build instructions](../README.md) and run `ctest --preset release -R multi_qudit -V` for the 3,516 new assertions. They cover exhaustive small basis permutations, CNOT, inverse, explicit controls, mixed phases, spectator preservation, joint tensor row references in both orders, entangled states and rejection without mutation. Permutations use exact comparisons. Complex comparisons allow absolute error of 1e-12.
+
+Limits include one control condition per matrix, cubic validation in joint dimension and exponential state storage. No unequal-dimension SWAP. No public release. The next session begins Phase 5, QuantumCircuit. Specify register shape validation, operation ownership and copying, append order, execution from an existing state, composition, inverse sequencing, inspection and logical depth before implementation.
+
+---
+
+# Historical Phase 3 handoff
 
 The branch `codex/phase-03-generalized-gates` started at clean main `dbbca2d`. Both remote and local main included Phase 2 commit `9db5e8a` via merge `a51ddfb`. The initial Release run reproduced all 1,012 assertions and five examples. No release is part of this phase.
 

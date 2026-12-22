@@ -1,6 +1,6 @@
-# Single-subsystem gate reference
+# Quantum gate reference
 
-Use the headers under `<qudiv/gates/>`. Each concrete gate class has a matching .hpp file. The eight functions in `qudiv::qubit` share `Qubit.hpp`. Names below assume `using namespace qudiv`. Targets are zero-based. Angles are finite doubles in radians. All operators act on column vectors.
+Use the headers under `<qudiv/gates/>`. Local gate classes have matching .hpp files. Two-subsystem classes share MultiQudit.hpp. The eight functions in `qudiv::qubit` share `Qubit.hpp`. Names below assume `using namespace qudiv`. Targets are zero-based. Angles are finite doubles in radians. All operators act on column vectors.
 
 ## Applying and inverting
 
@@ -97,3 +97,42 @@ int main() {
 The phase gate fixes digit zero while Rz rotates both components. The relation $P(\theta)=e^{i\theta/2}R_z(\theta)$ implies identical pure-state probabilities but generally different complex amplitudes. Keep this scalar when comparing operators.
 
 [Six runnable demonstrations and Phase 2 examples](../examples)
+
+## Multi-qudit operations
+
+Include `<qudiv/gates/MultiQudit.hpp>`. Both operands must exist and differ. Nonadjacent subsystems and reversed positions are valid. Write $a,b$ for their digits and $d_t$ for the second radix.
+
+| Construction | Action | Adjoint |
+|---|---|---|
+| `CSUMGate(c,t)` | Equal dimensions only. Add $a$ to $b$ modulo $d_t$. At dimension two this is CNOT. | Subtract $a$ |
+| `CSUMGate::mixed(c,t)` | Target-radix addition allowing unequal dimensions | Subtract $a$ modulo $d_t$ |
+| `ControlledPhaseGate(c,t)` | Multiply by $\exp(2\pi i ab/d_t)$ | Conjugate phase |
+| `SwapGate(x,y)` | Exchange two equal-radix digits | Same |
+
+A control digit of 3 shifts a qubit by 1 under mixed addition. The control is retained, so even repeated shifts for different values are reversible. The target radix determines the phase denominator. Swapping the roles can change a mixed-dimensional controlled phase. Each specialized gate takes $O(D)$ time with constant scratch. See the [qutrit example](../examples/entangle.cpp).
+
+### Ordered joint matrices and explicit controls
+
+`MatrixGate(ordered, m, entries)` accepts a nonempty vector of distinct targets. At application the product of their physical dimensions must equal $m$. List the most significant local digit first. For targets {2,0} in a (2,3,3) register the joint digit is $2j_2+j_0$. With {0,2} it becomes $3j_0+j_2$. Both axes use this order. Only the product is fixed by the gate. Check individual radices before reuse.
+
+`matrix.controlled_by(c, value)` returns a MatrixGate sharing the validated coefficients. It acts only where the control digit equals value. Other amplitudes remain unchanged. Metadata lists the control first, followed by the original targets. The adjoint retains the condition. A second control or overlapping targets raise invalid_argument. An out-of-range condition raises out_of_range at application. Supply arbitrary unitaries through their matrices. This interface takes one equality condition and no arbitrary Gate callback.
+
+```cpp
+#include <qudiv/gates/MultiQudit.hpp>
+#include <qudiv/gates/Qubit.hpp>
+
+int main() {
+    qudiv::StateVector state(qudiv::QuantumRegister({2,3,2}));
+    qudiv::qubit::h(0).controlled_by(1,0).apply(state);
+    qudiv::CSUMGate(0,2).apply(state);
+    const qudiv::MatrixGate sign({2,0},4,{
+        1,0,0,0,
+        0,1,0,0,
+        0,0,1,0,
+        0,0,0,-1
+    });
+    sign.controlled_by(1,0).apply(state);
+}
+```
+
+Row-major matrix validation uses the same tolerance as for single targets. Construction costs $O(m^3)$ time and $O(m^2)$ storage. The joint kernel precomputes physical offsets and scans spectator assignments. Application takes $O(Dm)$ time at worst and $O(m)$ scratch. A control never expands the supplied matrix. If all subsystems are targeted the caller must supply a full-size matrix.

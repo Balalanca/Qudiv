@@ -2,7 +2,7 @@
 #include <qudiv/gates/Qubit.hpp>
 #include <qudiv/gates/IdentityGate.hpp>
 #include <qudiv/gates/FGate.hpp>
-#include <qudiv/gates/FGate.hpp>
+#include <qudiv/gates/MultiQudit.hpp>
 
 int main() {
     qudiv::StateVector state(qudiv::QuantumRegister({3,2}));
@@ -12,6 +12,8 @@ int main() {
     rotation.apply(state);
     rotation.adjoint()->apply(state);
     qudiv::DiagonalGate(0,{0.0,0.2,0.4}).apply(state);
-    qudiv::FGate(1).apply(state);
+    qudiv::CSUMGate::mixed(0,1).apply(state);
+    qudiv::qubit::h(1).controlled_by(0,1).apply(state);
+    if (std::abs(state.amplitude(3) + state.amplitude(2)) > 1e-12) return 1;
     return std::abs(std::norm(state.amplitude(3)) - 0.5) < 1e-12 ? 0 : 1;
 }

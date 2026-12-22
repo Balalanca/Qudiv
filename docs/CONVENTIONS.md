@@ -52,3 +52,9 @@ For the forward Fourier sign above, $(F^\dagger)_{kj}=\omega^{-jk}/\sqrt{d}$. In
 Angles are finite radians. Diagonal entries are $e^{i\theta_j}$. A row-major matrix acts as $b_k=\sum_j U_{kj}a_j$ on each spectator slice. The adjoint conjugates and transposes. Validation requires finite entries and finite column inner products with $\max_{i,j}|(U^\dagger U-I)_{ij}|\le 10^{-12}$. This entrywise absolute bound is independent of the state normalization check. It is not a bound on accumulated evolution error. Phase 3 reference tests compare complex differences by magnitude within $10^{-12}$ and check known scalar factors explicitly.
 
 For qubits, $R_a(\theta)=\exp(-i\theta\sigma_a/2)$. A full turn produces $-I$ and two turns produce $I$. The relation $P(\theta)=e^{i\theta/2}R_z(\theta)$ preserves probabilities but changes the overall phase. See the [gate reference](GATES.md).
+
+## Joint operations
+
+In an ordered list of targets the first listed factor is locally most significant, even when it comes last in register order. Spectators remain fixed in every slice. Equality-controlled matrices implement $I+|v\rangle\langle v|\otimes(U-I)$ on control and ordered targets. Relative phases between the active and inactive sectors are observable.
+
+Equal-radix CSUM preserves $a$ and adds it to $b$ modulo $d$. Mixed addition explicitly uses $d_t$ instead. Controlled phase uses $\exp(2\pi i ab/d_t)$ and its adjoint negates the exponent. SWAP requires equal dimensions. See [gate usage](GATES.md#multi-qudit-operations).

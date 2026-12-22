@@ -1,6 +1,6 @@
 # Qudiv development roadmap
 
-Checked items describe implemented work. Phases 1–3 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
+Checked items describe implemented work. Phases 1–4 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
 
 ## 1. Mathematical foundations · complete
 
@@ -28,15 +28,16 @@ Checked items describe implemented work. Phases 1–3 are complete. Each subsequ
 - [x] Implement signed X/Z, inverse Fourier, identity, diagonal and matrix operations.
 - [x] Add qubit conveniences, rejection tests, examples and [gate documentation](GATES.md).
 
-## 4. Multi-qudit and entangling operations · next, planned
+## 4. Multi-qudit and entangling operations · complete
 
-Start with generalized Controlled-SUM after explicit authorization.
+- [x] Implement CSUM, inverse, explicit mixed addition, controlled phase and equal-radix SWAP.
+- [x] Add ordered joint matrices and explicit control conditions.
 
-- [ ] Define control and target roles and compatible dimensions.
-- [ ] Derive controlled addition, its inverse and nonadjacent traversal.
-- [ ] Validate spectator digits and entanglement on small registers.
+- [x] Define control and target roles and compatible dimensions.
+- [x] Derive controlled addition, its inverse and nonadjacent traversal.
+- [x] Validate spectator digits and entanglement on small registers.
 
-## 5. Quantum circuit abstraction · planned
+## 5. Quantum circuit abstraction · next, planned
 
 - [ ] Decide operation ownership, register shape checks and sequencing.
 - [ ] Implement execution and composition with direct-application reference tests.
