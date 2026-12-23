@@ -13,5 +13,6 @@ int main(int argc, char** argv) {
     if (group == "all" || group == "reference") suite.reference();
     if (group == "all" || group == "local_gates") suite.local_gates();
     if (group == "all" || group == "multi_qudit") suite.multi_qudit();
+    if (group == "all" || group == "circuits") suite.circuits();
     return suite.result();
 }

@@ -58,8 +58,7 @@ std::unique_ptr<Gate> MatrixGate::adjoint() const {
     return result;
 }
 
-void MatrixGate::apply_kernel(StateVector& state) const {
-    const auto& reg = state.getRegister();
+void MatrixGate::validate_dimensions(const QuantumRegister& reg) const {
     const auto ordered = targets().subspan(condition_ ? 1u : 0u);
     if (condition_ && *condition_ >= reg.dimension(targets().front()))
         throw std::out_of_range("Control value outside local basis");
@@ -69,6 +68,12 @@ void MatrixGate::apply_kernel(StateVector& state) const {
     for (auto target : ordered) d *= reg.dimension(target);
     if (!entries_ || d != dimension_)
         throw std::invalid_argument("Matrix dimension must match ordered targets");
+}
+
+void MatrixGate::apply_kernel(StateVector& state) const {
+    const auto ordered = targets().subspan(condition_ ? 1u : 0u);
+    const auto d = dimension_;
+    const auto& reg = state.getRegister();
 
     auto values = state.writable();
     const auto& u = *entries_;

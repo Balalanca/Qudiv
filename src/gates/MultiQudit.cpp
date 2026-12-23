@@ -19,11 +19,15 @@ std::unique_ptr<Gate> CSUMGate::adjoint() const {
     return result;
 }
 
-void CSUMGate::apply_kernel(StateVector& state) const {
-    const auto& reg = state.getRegister();
+void CSUMGate::validate_dimensions(const QuantumRegister& reg) const {
     const auto c = targets()[0], t = targets()[1];
     if (!mixed_ && reg.dimension(c) != reg.dimension(t))
         throw std::invalid_argument("CSUM requires equal dimensions");
+}
+
+void CSUMGate::apply_kernel(StateVector& state) const {
+    const auto& reg = state.getRegister();
+    const auto c = targets()[0], t = targets()[1];
     auto values = state.writable();
     detail::for_each_slice(reg, t, [&](auto start, auto step, auto d) {
         const auto a = reg.coordinate(start,c) % d;
@@ -55,11 +59,15 @@ std::unique_ptr<Gate> SwapGate::adjoint() const {
     return std::make_unique<SwapGate>(*this);
 }
 
-void SwapGate::apply_kernel(StateVector& state) const {
-    const auto& reg = state.getRegister();
+void SwapGate::validate_dimensions(const QuantumRegister& reg) const {
     const auto x = targets()[0], y = targets()[1];
     if (reg.dimension(x) != reg.dimension(y))
         throw std::invalid_argument("SWAP requires equal dimensions");
+}
+
+void SwapGate::apply_kernel(StateVector& state) const {
+    const auto& reg = state.getRegister();
+    const auto x = targets()[0], y = targets()[1];
     auto values = state.writable();
     for (std::size_t p = 0; p < values.size(); ++p) {
         const auto a = reg.coordinate(p,x), b = reg.coordinate(p,y);

@@ -9,6 +9,8 @@ public:
     virtual ~Gate() = default;
     std::span<const std::size_t> targets() const noexcept { return targets_; }
     [[nodiscard]] virtual std::unique_ptr<Gate> adjoint() const = 0;
+    virtual bool is_unitary() const noexcept { return true; }
+    void validate(const QuantumRegister& reg) const;
     void apply(StateVector& state) const;
 
 protected:
@@ -18,6 +20,7 @@ protected:
 
 private:
     std::vector<std::size_t> targets_;
+    virtual void validate_dimensions(const QuantumRegister&) const {}
     virtual void apply_kernel(StateVector& state) const = 0;
 };
 

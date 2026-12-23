@@ -23,10 +23,14 @@ std::unique_ptr<Gate> DiagonalGate::adjoint() const {
     return result;
 }
 
+void DiagonalGate::validate_dimensions(const QuantumRegister& reg) const {
+    const auto target = targets().front();
+    if (!entries_ || reg.dimension(target) != entries_->size())
+        throw std::invalid_argument("Phase count must equal target dimension");
+}
+
 void DiagonalGate::apply_kernel(StateVector& state) const {
     const auto target = targets().front();
-    if (!entries_ || state.getRegister().dimension(target) != entries_->size())
-        throw std::invalid_argument("Phase count must equal target dimension");
     auto values = state.writable();
     detail::for_each_slice(state.getRegister(), target, [&](auto start, auto step, auto d) {
         for (std::size_t j = 0; j < d; ++j) {

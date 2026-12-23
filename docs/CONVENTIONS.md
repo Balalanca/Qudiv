@@ -58,3 +58,7 @@ For qubits, $R_a(\theta)=\exp(-i\theta\sigma_a/2)$. A full turn produces $-I$ an
 In an ordered list of targets the first listed factor is locally most significant, even when it comes last in register order. Spectators remain fixed in every slice. Equality-controlled matrices implement $I+|v\rangle\langle v|\otimes(U-I)$ on control and ordered targets. Relative phases between the active and inactive sectors are observable.
 
 Equal-radix CSUM preserves $a$ and adds it to $b$ modulo $d$. Mixed addition explicitly uses $d_t$ instead. Controlled phase uses $\exp(2\pi i ab/d_t)$ and its adjoint negates the exponent. SWAP requires equal dimensions. See [gate usage](GATES.md#multi-qudit-operations).
+
+## Circuit order and depth
+
+For gates appended in order $U_1,\ldots,U_n$, execution produces $U_n\cdots U_1|\psi\rangle$. Chronological composition A then B realizes $BA$. Inversion applies adjoints in reverse chronological order. Empty circuits are the identity. Initial states and composed circuits require the same ordered dimensions. Logical depth counts dependencies on every operand including controls, without commuting or cancelling gates. See [circuit semantics](CIRCUITS.md).

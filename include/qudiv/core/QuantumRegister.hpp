@@ -9,6 +9,7 @@ namespace qudiv {
 class QuantumRegister {
 public:
     explicit QuantumRegister(std::vector<std::size_t> dims);
+    bool operator==(const QuantumRegister&) const = default;
     std::size_t size() const noexcept { return dimensions_.size(); }
     std::size_t dimension(std::size_t target) const { return dimensions_.at(target); }
     std::size_t stride(std::size_t target) const { return strides_.at(target); }

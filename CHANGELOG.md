@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased · Phase 4
+## Unreleased · Phase 5
+
+- Added QuantumCircuit, StateVectorSimulator, shape-aware validation, chronological composition, adjoint inversion and dependency depth.
+- Added 366 circuit checks and a qutrit example. Extended the installed consumer to execute a circuit.
+- Rebuild consumers for the new Gate virtual methods. Existing built-in gate calls remain valid.
+
+## Phase 4
 
 - Added generalized CSUM and its inverse, mixed addition, controlled phase and equal-dimensional SWAP.
 - Extended MatrixGate with ordered joint targets and a single explicit control condition.

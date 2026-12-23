@@ -11,6 +11,7 @@ public:
     std::unique_ptr<Gate> adjoint() const override;
 
 private:
+    void validate_dimensions(const QuantumRegister& reg) const override;
     bool mixed_ = false;
     bool inverse_ = false;
     void apply_kernel(StateVector& state) const override;
@@ -33,6 +34,7 @@ public:
     std::unique_ptr<Gate> adjoint() const override;
 
 private:
+    void validate_dimensions(const QuantumRegister& reg) const override;
     void apply_kernel(StateVector& state) const override;
 };
 

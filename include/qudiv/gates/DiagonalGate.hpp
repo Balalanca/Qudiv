@@ -12,6 +12,7 @@ public:
 private:
     std::shared_ptr<const std::vector<StateVector::Amplitude>> entries_;
     bool inverse_ = false;
+    void validate_dimensions(const QuantumRegister& reg) const override;
     void apply_kernel(StateVector& state) const override;
 };
 

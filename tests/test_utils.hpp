@@ -53,6 +53,7 @@ public:
     void reference();
     void local_gates();
     void multi_qudit();
+    void circuits();
 
     int result() const {
         std::cout << "Passed: " << passed << " Failed: " << failed << '\n';

@@ -1,4 +1,18 @@
-# Phase 4 handoff · multi-qudit operations
+# Phase 5 handoff · quantum circuits
+
+Completed 2026-12-23 local time on `codex/phase-05-quantum-circuit` from Phase 4 main `12a7839`. Resolve the milestone SHA with `git log -1 --format=%H --grep="^feat: introduce quantum circuit construction and execution engine"`. The [workflow history](https://github.com/Balalanca/Qudiv/actions) records branch and main results by commit. Require all nine jobs before integration. No release or licence change.
+
+## Decisions and evidence
+
+[QuantumCircuit](CIRCUITS.md) stores immutable gate objects in independently editable lists. Gate::validate now checks target and shape constraints for direct application and circuit insertion. Exact register shape includes ordered radices. A separate StateVectorSimulator executes the sequence. Inversion checks unitarity, reverses order and takes adjoints. Depth accounts for control and target dependencies. All shipped gates are unitary. Measurement remains pending. Custom gate authors must keep shared objects logically immutable and declare dimension constraints and irreversibility. Rebuild downstream binaries for the new Gate virtual interface.
+
+The Phase 4 Release baseline passed 9,081 checks. MSVC x64 Debug and Release with warnings as errors each passed 9,447 assertions including 366 circuit checks, 19/19 CTest entries (six suites and thirteen examples) and the separate installed consumer (1/1). The circuit guide program ran against the installed Release package. Follow [build instructions](../README.md) and run `ctest --preset release -R circuits -V`. The independent check enumerates 108 basis inputs across (d,2,d) for d from 2 through 5, comparing complex amplitudes to the analytic Fourier, CSUM and Z action within 1e-12. Additional tests cover ownership, shapes, ordering, composition, depth, inverse recovery and rejection of an irreversible test probe.
+
+The runner is sequential and retains exponential state storage. No measurement, sampling or hardware scheduling. Next session starts Phase 6 with exact full and marginal probabilities, requested digit order, seeded sampling, partial collapse and zero-probability handling. Keep irreversible operations out of inversion and check the private milestone requirements before coding. No outstanding approval for internal development. Publication requires approval.
+
+---
+
+# Historical Phase 4 handoff · multi-qudit operations
 
 Completed 2026-12-22 local time from main `860247e` on `codex/phase-04-multi-qudit`. Resolve the implementation SHA with `git log -1 --format=%H --grep="^feat: add controlled, entangling and general multi-qudit operations"`. Check the [CI history](https://github.com/Balalanca/Qudiv/actions) at that SHA for verification on Windows, Linux and macOS and Linux ASan/UBSan. Integration requires a passing branch run. MIT unchanged. No pending release authorization has been assumed.
 

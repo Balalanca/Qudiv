@@ -1,6 +1,6 @@
 # Qudiv development roadmap
 
-Checked items describe implemented work. Phases 1–4 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
+Checked items describe implemented work. Phases 1–5 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
 
 ## 1. Mathematical foundations · complete
 
@@ -37,12 +37,15 @@ Checked items describe implemented work. Phases 1–4 are complete. Each subsequ
 - [x] Derive controlled addition, its inverse and nonadjacent traversal.
 - [x] Validate spectator digits and entanglement on small registers.
 
-## 5. Quantum circuit abstraction · next, planned
+## 5. Quantum circuit abstraction · complete
 
-- [ ] Decide operation ownership, register shape checks and sequencing.
-- [ ] Implement execution and composition with direct-application reference tests.
+- [x] Decide operation ownership, register shape checks and sequencing.
+- [x] Implement execution and composition with direct-application reference tests.
 
-## 6. Quantum measurement and probability · planned
+- [x] Add insertion, inspection, operation counts, dependency depth and adjoint inversion.
+- [x] Validate mixed input shapes and copy/move semantics in the [circuit API](CIRCUITS.md).
+
+## 6. Quantum measurement and probability · next, planned
 
 - [ ] Derive exact marginal probabilities and output ordering.
 - [ ] Add seeded sampling and partial collapse with zero-probability safeguards.

@@ -11,11 +11,16 @@ Gate::Gate(std::vector<std::size_t> targets) : targets_(std::move(targets)) {
             if (targets_[i] == targets_[j]) throw std::invalid_argument("Repeated target");
 }
 
+void Gate::validate(const QuantumRegister& reg) const {
+    for (auto i : targets_)
+        if (i >= reg.size()) throw std::out_of_range("Invalid gate target");
+    validate_dimensions(reg);
+}
+
 void Gate::apply(StateVector& state) const {
     if (state.size() != state.getRegister().total_dimension())
         throw std::logic_error("Inconsistent state storage");
-    for (auto i : targets_)
-        if (i >= state.getRegister().size()) throw std::out_of_range("Invalid gate target");
+    validate(state.getRegister());
     apply_kernel(state);
 }
 
