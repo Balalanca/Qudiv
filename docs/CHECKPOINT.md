@@ -1,3 +1,13 @@
+# Phase 6 handoff · measurement and probability
+
+Completed 2026-12-24 local time from Phase 5 main 2729323 on codex/phase-06-measurement. Resolve the implementation with `git log -1 --format=%H --grep="^feat: implement measurement, probability distributions and shot execution"`. Check the [Actions runs](https://github.com/Balalanca/Qudiv/actions) at that SHA for branch and main status. Integration requires all nine jobs covering Windows MSVC, macOS Apple Clang, Linux GCC and Clang plus Linux sanitizers.
+
+[Measurement](MEASUREMENT.md) separates immutable probability snapshots from destructive projection. ShotCircuit wraps unitary blocks with chronological records and exact digit predicates. Tensor order follows [conventions](CONVENTIONS.md). Dense state copies, finite CDF resolution and computational-basis-only measurement limit scope.
+
+The Release baseline passed 9,447 assertions. Local x64 MSVC Debug and Release with warnings as errors each passed 10,129 assertions, 21/21 CTest entries (seven suites and fourteen examples), and 1/1 installed consumer. Follow the [build guide](../README.md) and run `ctest --preset release -R measurement -V`. The 682 new checks include analytic complex projections, mixed-radix labels, invalid input, seeded replay, correlated pairs and 20,000 fixed-distribution samples per dimension 2, 3 and 5 with seven binomial standard deviations of tolerance.
+
+Next is Phase 7. Start with generalized Bell and GHZ references and fidelity conventions, then reduced states and entanglement analysis. No release or package publication approved. MIT unchanged.
+
 # Phase 5 handoff · quantum circuits
 
 Completed 2026-12-23 local time on `codex/phase-05-quantum-circuit` from Phase 4 main `12a7839`. Resolve the milestone SHA with `git log -1 --format=%H --grep="^feat: introduce quantum circuit construction and execution engine"`. The [workflow history](https://github.com/Balalanca/Qudiv/actions) records branch and main results by commit. Require all nine jobs before integration. No release or licence change.

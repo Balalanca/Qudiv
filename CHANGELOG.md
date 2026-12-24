@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased · Phase 5
+## Unreleased · Phase 6
+
+- Added Distribution, seeded histograms, partial and full projection, and ShotCircuit for independent executions with measurement records and conditional unitary blocks.
+- Added 682 checks and a qutrit correction example. Existing gate and circuit APIs are unchanged.
+
+## Phase 5
 
 - Added QuantumCircuit, StateVectorSimulator, shape-aware validation, chronological composition, adjoint inversion and dependency depth.
 - Added 366 circuit checks and a qutrit example. Extended the installed consumer to execute a circuit.

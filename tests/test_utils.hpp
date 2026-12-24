@@ -54,6 +54,7 @@ public:
     void local_gates();
     void multi_qudit();
     void circuits();
+    void measurement();
 
     int result() const {
         std::cout << "Passed: " << passed << " Failed: " << failed << '\n';

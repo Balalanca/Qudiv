@@ -1,6 +1,6 @@
 # Qudiv development roadmap
 
-Checked items describe implemented work. Phases 1–5 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
+Checked items describe implemented work. Phases 1–6 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
 
 ## 1. Mathematical foundations · complete
 
@@ -45,13 +45,14 @@ Checked items describe implemented work. Phases 1–5 are complete. Each subsequ
 - [x] Add insertion, inspection, operation counts, dependency depth and adjoint inversion.
 - [x] Validate mixed input shapes and copy/move semantics in the [circuit API](CIRCUITS.md).
 
-## 6. Quantum measurement and probability · next, planned
+## 6. Quantum measurement and probability · complete
 
-- [ ] Derive exact marginal probabilities and output ordering.
-- [ ] Add seeded sampling and partial collapse with zero-probability safeguards.
-- [ ] Check normalization and distribution error statistically.
+- [x] Derive exact marginal probabilities and output ordering.
+- [x] Add seeded sampling and partial collapse with zero-probability safeguards.
+- [x] Check normalization and distribution error statistically.
+- [x] Execute [mid-circuit measurements and conditional blocks](MEASUREMENT.md).
 
-## 7. Entanglement and quantum-state analysis · planned
+## 7. Entanglement and quantum-state analysis · next, planned
 
 - [ ] Construct generalized Bell and GHZ references and define fidelity conventions.
 - [ ] Derive density matrices, partial trace and reduced states.

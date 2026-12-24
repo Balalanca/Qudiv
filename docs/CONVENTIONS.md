@@ -62,3 +62,7 @@ Equal-radix CSUM preserves $a$ and adds it to $b$ modulo $d$. Mixed addition exp
 ## Circuit order and depth
 
 For gates appended in order $U_1,\ldots,U_n$, execution produces $U_n\cdots U_1|\psi\rangle$. Chronological composition A then B realizes $BA$. Inversion applies adjoints in reverse chronological order. Empty circuits are the identity. Initial states and composed circuits require the same ordered dimensions. Logical depth counts dependencies on every operand including controls, without commuting or cancelling gates. See [circuit semantics](CIRCUITS.md).
+
+## Measurement
+
+For ordered targets T and label y, sum |αⱼ|² over basis indices j with digits j[T] = y. The first requested digit has highest significance. Empty T denotes all wires in register order. For p(y) > 0, replace matching amplitudes by αⱼ/√p(y) and all others by zero. Relative phase within the selected subspace survives. Impossible outcomes cannot be postselected. See [measurement semantics](MEASUREMENT.md) for the numerical and random sampling policies.

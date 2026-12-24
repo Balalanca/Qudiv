@@ -41,7 +41,7 @@ The first Fourier gate produces equal amplitudes on slots 0, 3 and 6. CSUM moves
 
 `a.compose(b)` returns a new circuit executing a then b. Composition and supplied inputs require identical ordered subsystem dimensions. Equal total length alone is insufficient. Mismatches throw std::invalid_argument.
 
-`inverse()` reverses the sequence and obtains each adjoint. It throws std::logic_error before requesting any adjoint when `is_unitary()` is false. All current built-ins are unitary. A future irreversible operation must declare this through the classification hook. Measurements are outside this version.
+`inverse()` reverses the sequence and obtains each adjoint. It throws std::logic_error before requesting any adjoint when `is_unitary()` is false. All current built-ins are unitary. A future irreversible operation must declare this through the classification hook. Use [ShotCircuit](MEASUREMENT.md) for measurements and classical feedback between unitary blocks.
 
 ## Logical depth
 

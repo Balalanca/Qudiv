@@ -4,7 +4,7 @@ Qudiv is a C++20 statevector library for finite-dimensional quantum systems by V
 
 The motivation comes from my University of Pavia thesis [Generalized Superdense Coding in Higher-Dimensional and Multipartite Quantum Systems](https://github.com/Balalanca/Generalized-Superdense-Coding) ([PDF](https://github.com/Balalanca/Generalized-Superdense-Coding/blob/main/thesis/compiled.pdf)). The thesis uses generalized shift and phase operators to encode messages. Qudiv currently implements those local operators and the positive-exponent Fourier transform. Reproducing the reconstruction's 214 ideal cases remains a future validation goal.
 
-## Phase 5 · Reusable quantum circuits
+## Phase 6 · Measurement and probability
 
 - Checked mixed-radix indexing and metadata independent of state storage
 - Pure states in contiguous complex double precision, with validated initialization and replacement
@@ -13,9 +13,10 @@ The motivation comes from my University of Pavia thesis [Generalized Superdense 
 - Qubit Y, H, S, T, phase and X/Y/Z rotations on dimension-two targets
 - CSUM, explicit mixed addition, controlled phase, SWAP and ordered joint matrices with optional basis-value control
 - [Reusable circuits](docs/CIRCUITS.md) with composition, inversion, operation inspection and logical depth
-- Installable static library, thirteen [examples](examples) and 9,447 numerical and API checks
+- [Born probabilities, seeded sampling and projective measurement](docs/MEASUREMENT.md) with classical feedback in [shot circuits](examples/measurement.cpp)
+- Installable static library, fourteen [examples](examples) and 10,129 numerical and API checks
 
-Storage scales with the product of dimensions. The direct Fourier kernel takes quadratic work per local slice. There is no measurement engine, protocol implementation or Python interface yet. Accuracy for large transforms and long sequences remains uncharacterized.
+Storage scales with the product of dimensions. The direct Fourier kernel takes quadratic work per local slice. There is no protocol implementation or Python interface yet. Accuracy for large transforms and long sequences remains uncharacterized.
 
 Build a [qutrit circuit](examples/circuit.cpp) with `qudiv::QuantumCircuit pair({3,3})`, append `pair.f(0).csum(0,1)` and call `pair.run()`. Restore the input with `pair.inverse().run(output)` where output is the returned state.
 
