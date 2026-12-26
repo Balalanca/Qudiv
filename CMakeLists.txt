@@ -15,7 +15,18 @@ function(qudiv_warnings target)
     endif()
 endfunction()
 
+include(FetchContent)
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
+FetchContent_Declare(eigen
+    URL https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.bz2
+    URL_HASH SHA256=b4c198460eba6f28d34894e3a5710998818515104d6e74e5cc331ce31e46e626
+    SOURCE_SUBDIR qudiv_headers_only)
+FetchContent_MakeAvailable(eigen)
+
 add_library(qudiv STATIC
+    src/core/Analysis.cpp
     src/circuit/Measurement.cpp src/circuit/QuantumCircuit.cpp src/circuit/StateVectorSimulator.cpp
     src/core/QuantumRegister.cpp src/core/StateVector.cpp
     src/gates/Gate.cpp src/gates/XGate.cpp src/gates/ZGate.cpp src/gates/FGate.cpp
@@ -27,22 +38,29 @@ target_include_directories(qudiv PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 qudiv_warnings(qudiv)
+target_include_directories(qudiv SYSTEM PRIVATE "${eigen_SOURCE_DIR}")
+target_compile_definitions(qudiv PRIVATE EIGEN_MPL2_ONLY)
+if(MSVC)
+    target_compile_options(qudiv PRIVATE /bigobj)
+endif()
+install(FILES "${eigen_SOURCE_DIR}/COPYING.MPL2" "${eigen_SOURCE_DIR}/COPYING.BSD"
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/Qudiv/Eigen)
 
 if(QUDIV_BUILD_TESTS)
     enable_testing()
     add_executable(qudiv_tests tests/main.cpp tests/test_register.cpp
         tests/test_stateVector.cpp tests/test_gates.cpp tests/architecture.cpp tests/reference.cpp
-        tests/local_gates.cpp tests/multi_qudit.cpp tests/circuits.cpp tests/measurement.cpp)
+        tests/local_gates.cpp tests/multi_qudit.cpp tests/circuits.cpp tests/measurement.cpp tests/analysis.cpp)
     target_link_libraries(qudiv_tests PRIVATE Qudiv::qudiv)
     qudiv_warnings(qudiv_tests)
-    foreach(group IN ITEMS legacy architecture reference local_gates multi_qudit circuits measurement)
+    foreach(group IN ITEMS legacy architecture reference local_gates multi_qudit circuits measurement analysis)
         add_test(NAME ${group} COMMAND qudiv_tests ${group})
     endforeach()
 endif()
 
 if(QUDIV_BUILD_EXAMPLES)
     foreach(example IN ITEMS mixed initialize shift_phase fourier local
-            powers inverse_fourier phases matrix rotations mixed_gates entangle circuit measurement)
+            powers inverse_fourier phases matrix rotations mixed_gates entangle circuit measurement analysis)
         add_executable(${example} examples/${example}.cpp)
         target_link_libraries(${example} PRIVATE Qudiv::qudiv)
         qudiv_warnings(${example})

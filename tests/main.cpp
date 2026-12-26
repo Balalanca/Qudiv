@@ -15,5 +15,6 @@ int main(int argc, char** argv) {
     if (group == "all" || group == "multi_qudit") suite.multi_qudit();
     if (group == "all" || group == "circuits") suite.circuits();
     if (group == "all" || group == "measurement") suite.measurement();
+    if (group == "all" || group == "analysis") suite.analysis();
     return suite.result();
 }

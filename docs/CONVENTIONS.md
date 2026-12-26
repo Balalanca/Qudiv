@@ -66,3 +66,7 @@ For gates appended in order $U_1,\ldots,U_n$, execution produces $U_n\cdots U_1|
 ## Measurement
 
 For ordered targets T and label y, sum |αⱼ|² over basis indices j with digits j[T] = y. The first requested digit has highest significance. Empty T denotes all wires in register order. For p(y) > 0, replace matching amplitudes by αⱼ/√p(y) and all others by zero. Relative phase within the selected subspace survives. Impossible outcomes cannot be postselected. See [measurement semantics](MEASUREMENT.md) for the numerical and random sampling policies.
+
+## State analysis
+
+The inner product conjugates the first state. Overlap is its magnitude and fidelity its squared magnitude. Bell labels specify phase on wire zero and shift on wire one. Ordered retained wires form the rows of the coefficient matrix M. Trace out columns by forming MM†. In M = UΣV† the right Schmidt kets are conjugated columns of V. Entropies use base two. See [analysis conventions and cutoffs](ANALYSIS.md).

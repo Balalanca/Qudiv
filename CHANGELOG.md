@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased · Phase 6
+## Unreleased · Phase 7
+
+- Added basis, Bell and GHZ states, pure-state comparisons, density matrices, partial trace, Schmidt decomposition and entropy in bits.
+- Added a private build dependency on checksum-pinned Eigen 3.4.0, 1,233 checks, a qutrit analysis example and installed-consumer coverage.
+
+## Phase 6
 
 - Added Distribution, seeded histograms, partial and full projection, and ShotCircuit for independent executions with measurement records and conditional unitary blocks.
 - Added 682 checks and a qutrit correction example. Existing gate and circuit APIs are unchanged.

@@ -1,6 +1,6 @@
 # Qudiv development roadmap
 
-Checked items describe implemented work. Phases 1–6 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
+Checked items describe implemented work. Phases 1–7 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
 
 ## 1. Mathematical foundations · complete
 
@@ -52,13 +52,13 @@ Checked items describe implemented work. Phases 1–6 are complete. Each subsequ
 - [x] Check normalization and distribution error statistically.
 - [x] Execute [mid-circuit measurements and conditional blocks](MEASUREMENT.md).
 
-## 7. Entanglement and quantum-state analysis · next, planned
+## 7. Entanglement and quantum-state analysis · complete
 
-- [ ] Construct generalized Bell and GHZ references and define fidelity conventions.
-- [ ] Derive density matrices, partial trace and reduced states.
-- [ ] Check Schmidt spectra and entropy against analytic examples.
+- [x] Construct generalized Bell and GHZ references and define fidelity conventions.
+- [x] Derive density matrices, partial trace and reduced states.
+- [x] Check [Schmidt spectra](ANALYSIS.md) and entropy against analytic examples.
 
-## 8. Quantum information protocols · planned
+## 8. Quantum information protocols · next, planned
 
 - [ ] Implement standard, higher-dimensional and multipartite dense coding.
 - [ ] Derive standard and generalized teleportation corrections.

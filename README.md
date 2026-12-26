@@ -4,7 +4,7 @@ Qudiv is a C++20 statevector library for finite-dimensional quantum systems by V
 
 The motivation comes from my University of Pavia thesis [Generalized Superdense Coding in Higher-Dimensional and Multipartite Quantum Systems](https://github.com/Balalanca/Generalized-Superdense-Coding) ([PDF](https://github.com/Balalanca/Generalized-Superdense-Coding/blob/main/thesis/compiled.pdf)). The thesis uses generalized shift and phase operators to encode messages. Qudiv currently implements those local operators and the positive-exponent Fourier transform. Reproducing the reconstruction's 214 ideal cases remains a future validation goal.
 
-## Phase 6 · Measurement and probability
+## Phase 7 · Entanglement and state analysis
 
 - Checked mixed-radix indexing and metadata independent of state storage
 - Pure states in contiguous complex double precision, with validated initialization and replacement
@@ -14,7 +14,8 @@ The motivation comes from my University of Pavia thesis [Generalized Superdense 
 - CSUM, explicit mixed addition, controlled phase, SWAP and ordered joint matrices with optional basis-value control
 - [Reusable circuits](docs/CIRCUITS.md) with composition, inversion, operation inspection and logical depth
 - [Born probabilities, seeded sampling and projective measurement](docs/MEASUREMENT.md) with classical feedback in [shot circuits](examples/measurement.cpp)
-- Installable static library, fourteen [examples](examples) and 10,129 numerical and API checks
+- [Basis, Bell and GHZ preparation, fidelity, partial traces, Schmidt decomposition and entropy](docs/ANALYSIS.md) with a [qutrit example](examples/analysis.cpp)
+- Installable static library, fifteen [examples](examples) and 11,362 numerical and API checks
 
 Storage scales with the product of dimensions. The direct Fourier kernel takes quadratic work per local slice. There is no protocol implementation or Python interface yet. Accuracy for large transforms and long sequences remains uncharacterized.
 
@@ -24,7 +25,7 @@ Try [entangling two qutrits across a spectator qubit](examples/entangle.cpp). Se
 
 ## Build and test
 
-Use CMake 3.23+, a C++20 compiler and standard library, and Ninja for the presets. No third-party C++ libraries or downloads are required. On Windows run these commands from an x64 Visual Studio developer shell with Desktop development with C++ and CMake tools installed. On Linux use GCC or Clang with Ninja. On macOS use Apple Clang and Ninja.
+Use CMake 3.23+, a C++20 compiler and standard library, and Ninja for the presets. CMake downloads checksum-pinned Eigen 3.4.0 for private numerical kernels. For an offline build pass `-DFETCHCONTENT_SOURCE_DIR_EIGEN=/absolute/path/to/eigen-3.4.0` pointing to the unpacked [source archive](docs/ANALYSIS.md#numerical-backend). Installed consumers need no Eigen headers. On Windows run these commands from an x64 Visual Studio developer shell with Desktop development with C++ and CMake tools installed. On Linux use GCC or Clang with Ninja. On macOS use Apple Clang and Ninja.
 
 ```sh
 cmake --preset debug

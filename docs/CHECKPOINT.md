@@ -1,3 +1,13 @@
+# Phase 7 handoff · entanglement and state analysis
+
+Completed 2026-12-26 local time from Phase 6 main 8eec650 on codex/phase-07-state-analysis. Resolve the implementation with `git log -1 --format=%H --grep="^feat: add entangled state preparation and quantum information analysis"`. See [CI history](https://github.com/Balalanca/Qudiv/actions) by SHA for Windows MSVC, Apple Clang, Linux GCC and Clang and sanitizer status. All nine branch jobs are required before integration.
+
+[State analysis](ANALYSIS.md) uses positive phase and second-wire shift for Bell labels, ordered pure-state contractions for partial traces, squared overlap for fidelity and entropy in bits. Private Eigen 3.4.0 headers provide SVD and Hermitian spectra. Dense matrices have quadratic storage costs and near-zero Schmidt coefficients are sensitive to precision. No mixed-state dynamics.
+
+MSVC x64 Release baseline passed 10,129 assertions. Debug and Release with warnings as errors each passed 11,362 checks, all 23 CTest entries (eight suites, fifteen examples) and the separate installed consumer (1/1). Follow the [build guide](../README.md) and run `ctest --preset release -R analysis -V`. The 1,233 new checks cover dimensions 2 through 5, complex Schmidt reconstruction, independent mixed-radix contractions, analytic entropy, positivity and invalid inputs.
+
+Next is Phase 8. Review the thesis conventions and start with all four standard dense-coding messages. No release or package approval. The MIT licence for Qudiv remains unchanged.
+
 # Phase 6 handoff · measurement and probability
 
 Completed 2026-12-24 local time from Phase 5 main 2729323 on codex/phase-06-measurement. Resolve the implementation with `git log -1 --format=%H --grep="^feat: implement measurement, probability distributions and shot execution"`. Check the [Actions runs](https://github.com/Balalanca/Qudiv/actions) at that SHA for branch and main status. Integration requires all nine jobs covering Windows MSVC, macOS Apple Clang, Linux GCC and Clang plus Linux sanitizers.

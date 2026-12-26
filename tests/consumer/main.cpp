@@ -1,4 +1,5 @@
 #include <qudiv/Measurement.hpp>
+#include <qudiv/Analysis.hpp>
 #include <qudiv/gates/XGate.hpp>
 #include <qudiv/gates/Qubit.hpp>
 #include <qudiv/gates/IdentityGate.hpp>
@@ -17,6 +18,7 @@ int main() {
     circuit.add(qudiv::CSUMGate::mixed(0,1)).add(qudiv::qubit::h(1).controlled_by(0,1));
     state = circuit.run(state);
     if (std::abs(state.amplitude(3) + state.amplitude(2)) > 1e-12) return 1;
+    if (qudiv::schmidt(qudiv::bell()).rank() != 2) return 1;
     qudiv::Engine rng(12);
     if (qudiv::measure(state,rng,{0}) != qudiv::Outcome{1}) return 1;
     return std::abs(std::norm(state.amplitude(3)) - 0.5) < 1e-12 ? 0 : 1;
