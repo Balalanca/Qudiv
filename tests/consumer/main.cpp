@@ -1,4 +1,4 @@
-#include <qudiv/Measurement.hpp>
+#include <qudiv/Protocols.hpp>
 #include <qudiv/Analysis.hpp>
 #include <qudiv/gates/XGate.hpp>
 #include <qudiv/gates/Qubit.hpp>
@@ -19,6 +19,7 @@ int main() {
     state = circuit.run(state);
     if (std::abs(state.amplitude(3) + state.amplitude(2)) > 1e-12) return 1;
     if (qudiv::schmidt(qudiv::bell()).rank() != 2) return 1;
+    if (qudiv::protocols::decode_pair(qudiv::protocols::encode_pair(3,2,1)).size() != 9) return 1;
     qudiv::Engine rng(12);
     if (qudiv::measure(state,rng,{0}) != qudiv::Outcome{1}) return 1;
     return std::abs(std::norm(state.amplitude(3)) - 0.5) < 1e-12 ? 0 : 1;

@@ -1,6 +1,6 @@
 # Qudiv development roadmap
 
-Checked items describe implemented work. Phases 1–7 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
+Checked items describe implemented work. Phases 1–8 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
 
 ## 1. Mathematical foundations · complete
 
@@ -58,16 +58,16 @@ Checked items describe implemented work. Phases 1–7 are complete. Each subsequ
 - [x] Derive density matrices, partial trace and reduced states.
 - [x] Check [Schmidt spectra](ANALYSIS.md) and entropy against analytic examples.
 
-## 8. Quantum information protocols · next, planned
+## 8. Quantum information protocols · complete
 
-- [ ] Implement standard, higher-dimensional and multipartite dense coding.
-- [ ] Derive standard and generalized teleportation corrections.
-- [ ] Select small algorithms with independent expected outputs.
+- [x] Implement standard, higher-dimensional and multipartite [dense coding](PROTOCOLS.md).
+- [x] Derive standard and generalized teleportation corrections.
+- [x] Verify all four marked levels in a Grover search.
 
-## 9. Scientific and mathematical validation · planned
+## 9. Scientific and mathematical validation · next, planned
 
 - [ ] Freeze a provenance-labelled manifest of the thesis reconstruction's 214 ideal cases.
-- [ ] Reproduce each case with Qudiv and compare against independent results.
+- [ ] Extend the Phase 8 comparisons with independent validation across the simulator.
 - [ ] Publish discrepancies, tolerance studies and reproducibility instructions separately from historical hardware results.
 
 ## 10. Performance engineering · planned

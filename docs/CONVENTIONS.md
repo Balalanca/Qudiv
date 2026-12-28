@@ -70,3 +70,7 @@ For ordered targets T and label y, sum |αⱼ|² over basis indices j with digit
 ## State analysis
 
 The inner product conjugates the first state. Overlap is its magnitude and fidelity its squared magnitude. Bell labels specify phase on wire zero and shift on wire one. Ordered retained wires form the rows of the coefficient matrix M. Trace out columns by forming MM†. In M = UΣV† the right Schmidt kets are conjugated columns of V. Entropies use base two. See [analysis conventions and cutoffs](ANALYSIS.md).
+
+## Protocol labels
+
+Standard labels are phase then shift. Generalized pair labels are shift then phase with both operators on Alice. GHZ messages end with a single phase bit after the sender shifts. Read measured digits in register order before classical recovery. Teleportation uses inverse Fourier on the input and corrects by applying negative shift before positive phase. See [derivations and data](PROTOCOLS.md).

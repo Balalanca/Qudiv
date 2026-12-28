@@ -16,5 +16,6 @@ int main(int argc, char** argv) {
     if (group == "all" || group == "circuits") suite.circuits();
     if (group == "all" || group == "measurement") suite.measurement();
     if (group == "all" || group == "analysis") suite.analysis();
+    if (group == "all" || group == "protocols") suite.protocols();
     return suite.result();
 }

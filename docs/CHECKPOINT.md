@@ -1,3 +1,13 @@
+# Phase 8 handoff · quantum information protocols
+
+Completed 2026-12-28 local time from Phase 7 main 9957ccc on codex/phase-08-protocols. Resolve this milestone with `git log -1 --format=%H --grep="^feat: reproduce thesis protocols and implement quantum teleportation examples"`. The [CI history](https://github.com/Balalanca/Qudiv/actions) tracks branch and main by SHA across Windows MSVC, Apple Clang, Linux GCC and Clang and Linux sanitizers. Integration requires all nine branch jobs. Phase 7 main passed all nine after a runner retry.
+
+[Protocols and reproduction report](PROTOCOLS.md) documents the separate high-level API, Alice-side Weyl encoding, GHZ syndrome map and measured teleportation corrections. Debug and Release reproduced all 214 reference messages and wire labels. Maximum probability difference from the reconstruction was 4.44e-16. Ideal simulation only. The exhaustive comparison stores a complete basis and teleportation needs d³ amplitudes.
+
+Release baseline passed 11,362 checks. MSVC x64 Debug and Release with warnings as errors each passed 16,873 checks including 5,511 new assertions, all 27 CTest entries (nine suites and eighteen examples), and the installed consumer (1/1). Follow the [build guide](../README.md) and report commands to repeat. The seeded teleportation study covered every correction outcome for dimensions 2 through 6.
+
+Next is Phase 9. Begin independent simulator validation and freeze the provenance of the 214 ideal cases. Keep hardware results separate. MIT unchanged. No release or package approval.
+
 # Phase 7 handoff · entanglement and state analysis
 
 Completed 2026-12-26 local time from Phase 6 main 8eec650 on codex/phase-07-state-analysis. Resolve the implementation with `git log -1 --format=%H --grep="^feat: add entangled state preparation and quantum information analysis"`. See [CI history](https://github.com/Balalanca/Qudiv/actions) by SHA for Windows MSVC, Apple Clang, Linux GCC and Clang and sanitizer status. All nine branch jobs are required before integration.

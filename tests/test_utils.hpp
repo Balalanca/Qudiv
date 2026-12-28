@@ -56,6 +56,7 @@ public:
     void circuits();
     void measurement();
     void analysis();
+    void protocols();
 
     int result() const {
         std::cout << "Passed: " << passed << " Failed: " << failed << '\n';

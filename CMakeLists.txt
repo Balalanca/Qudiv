@@ -26,7 +26,7 @@ FetchContent_Declare(eigen
 FetchContent_MakeAvailable(eigen)
 
 add_library(qudiv STATIC
-    src/core/Analysis.cpp
+    src/core/Analysis.cpp src/protocols/Protocols.cpp
     src/circuit/Measurement.cpp src/circuit/QuantumCircuit.cpp src/circuit/StateVectorSimulator.cpp
     src/core/QuantumRegister.cpp src/core/StateVector.cpp
     src/gates/Gate.cpp src/gates/XGate.cpp src/gates/ZGate.cpp src/gates/FGate.cpp
@@ -50,17 +50,17 @@ if(QUDIV_BUILD_TESTS)
     enable_testing()
     add_executable(qudiv_tests tests/main.cpp tests/test_register.cpp
         tests/test_stateVector.cpp tests/test_gates.cpp tests/architecture.cpp tests/reference.cpp
-        tests/local_gates.cpp tests/multi_qudit.cpp tests/circuits.cpp tests/measurement.cpp tests/analysis.cpp)
+        tests/local_gates.cpp tests/multi_qudit.cpp tests/circuits.cpp tests/measurement.cpp tests/analysis.cpp tests/protocols.cpp)
     target_link_libraries(qudiv_tests PRIVATE Qudiv::qudiv)
     qudiv_warnings(qudiv_tests)
-    foreach(group IN ITEMS legacy architecture reference local_gates multi_qudit circuits measurement analysis)
+    foreach(group IN ITEMS legacy architecture reference local_gates multi_qudit circuits measurement analysis protocols)
         add_test(NAME ${group} COMMAND qudiv_tests ${group})
     endforeach()
 endif()
 
 if(QUDIV_BUILD_EXAMPLES)
     foreach(example IN ITEMS mixed initialize shift_phase fourier local
-            powers inverse_fourier phases matrix rotations mixed_gates entangle circuit measurement analysis)
+            powers inverse_fourier phases matrix rotations mixed_gates entangle circuit measurement analysis dense_coding teleportation grover)
         add_executable(${example} examples/${example}.cpp)
         target_link_libraries(${example} PRIVATE Qudiv::qudiv)
         qudiv_warnings(${example})

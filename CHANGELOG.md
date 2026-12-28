@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased · Phase 7
+## Unreleased · Phase 8
+
+- Added standard, qudit and asymmetric GHZ dense coding with a reproducible 214-case comparison, measured teleportation and four-level Grover search.
+- Added 5,511 checks, three executable examples and a protocol call in the installed consumer.
+
+## Phase 7
 
 - Added basis, Bell and GHZ states, pure-state comparisons, density matrices, partial trace, Schmidt decomposition and entropy in bits.
 - Added a private build dependency on checksum-pinned Eigen 3.4.0, 1,233 checks, a qutrit analysis example and installed-consumer coverage.

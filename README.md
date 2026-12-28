@@ -2,9 +2,9 @@
 
 Qudiv is a C++20 statevector library for finite-dimensional quantum systems by Victor Militaru. A qubit, a qutrit and a four-level system can share one register with 24 complex amplitudes. Local gates use each subsystem's own dimension.
 
-The motivation comes from my University of Pavia thesis [Generalized Superdense Coding in Higher-Dimensional and Multipartite Quantum Systems](https://github.com/Balalanca/Generalized-Superdense-Coding) ([PDF](https://github.com/Balalanca/Generalized-Superdense-Coding/blob/main/thesis/compiled.pdf)). The thesis uses generalized shift and phase operators to encode messages. Qudiv currently implements those local operators and the positive-exponent Fourier transform. Reproducing the reconstruction's 214 ideal cases remains a future validation goal.
+The motivation comes from my University of Pavia thesis [Generalized Superdense Coding in Higher-Dimensional and Multipartite Quantum Systems](https://github.com/Balalanca/Generalized-Superdense-Coding) ([PDF](https://github.com/Balalanca/Generalized-Superdense-Coding/blob/main/thesis/compiled.pdf)). The thesis uses generalized shift and phase operators to encode messages. Qudiv currently implements those local operators and the positive-exponent Fourier transform. Qudiv reproduced [all 214 ideal messages](docs/PROTOCOLS.md) in the thesis reconstruction.
 
-## Phase 7 · Entanglement and state analysis
+## Phase 8 · Quantum information protocols
 
 - Checked mixed-radix indexing and metadata independent of state storage
 - Pure states in contiguous complex double precision, with validated initialization and replacement
@@ -15,9 +15,10 @@ The motivation comes from my University of Pavia thesis [Generalized Superdense 
 - [Reusable circuits](docs/CIRCUITS.md) with composition, inversion, operation inspection and logical depth
 - [Born probabilities, seeded sampling and projective measurement](docs/MEASUREMENT.md) with classical feedback in [shot circuits](examples/measurement.cpp)
 - [Basis, Bell and GHZ preparation, fidelity, partial traces, Schmidt decomposition and entropy](docs/ANALYSIS.md) with a [qutrit example](examples/analysis.cpp)
-- Installable static library, fifteen [examples](examples) and 11,362 numerical and API checks
+- [Dense coding](examples/dense_coding.cpp), [qudit teleportation](examples/teleportation.cpp) and [four-level Grover search](examples/grover.cpp)
+- Installable static library, eighteen [examples](examples) and 16,873 numerical and API checks
 
-Storage scales with the product of dimensions. The direct Fourier kernel takes quadratic work per local slice. There is no protocol implementation or Python interface yet. Accuracy for large transforms and long sequences remains uncharacterized.
+Storage scales with the product of dimensions. The direct Fourier kernel takes quadratic work per local slice. Python bindings remain planned. Accuracy for large transforms and long sequences remains uncharacterized.
 
 Build a [qutrit circuit](examples/circuit.cpp) with `qudiv::QuantumCircuit pair({3,3})`, append `pair.f(0).csum(0,1)` and call `pair.run()`. Restore the input with `pair.inverse().run(output)` where output is the returned state.
 
