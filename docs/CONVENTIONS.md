@@ -74,3 +74,7 @@ The inner product conjugates the first state. Overlap is its magnitude and fidel
 ## Protocol labels
 
 Standard labels are phase then shift. Generalized pair labels are shift then phase with both operators on Alice. GHZ messages end with a single phase bit after the sender shifts. Read measured digits in register order before classical recovery. Teleportation uses inverse Fourier on the input and corrects by applying negative shift before positive phase. See [derivations and data](PROTOCOLS.md).
+
+## Independent comparisons
+
+For n qubits map wire t to Qiskit wire n−1−t and keep the flat vector in place. NumPy uses row-major tensors in Qudiv order. The [validation report](VALIDATION.md) distinguishes short-circuit absolute error, global phase, statistical fluctuations and long-run drift. The 1e-10 drift regression ceiling does not relax the 1e-12 state acceptance limit.

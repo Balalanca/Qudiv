@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased · Phase 8
+## Unreleased · Phase 9
+
+- Added seeded native property checks, NumPy and Qiskit reference comparisons, a frozen ideal message manifest and a numerical drift report.
+- Added Linux Release reference validation. The library API and normalization policy are unchanged.
+
+## Phase 8
 
 - Added standard, qudit and asymmetric GHZ dense coding with a reproducible 214-case comparison, measured teleportation and four-level Grover search.
 - Added 5,511 checks, three executable examples and a protocol call in the installed consumer.

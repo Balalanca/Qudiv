@@ -1,3 +1,11 @@
+# Phase 9 handoff · scientific validation
+
+Completed 2026-12-29 local time from Phase 8 main 161e081 on codex/phase-09-validation. Resolve the milestone with `git log -1 --format=%H --grep="^test: establish comprehensive scientific and numerical validation suite"`. Check [Actions](https://github.com/Balalanca/Qudiv/actions) by SHA for Windows MSVC, Apple Clang, Linux GCC and Clang and sanitizer results. Integration requires all nine branch jobs. Phase 8 main passed all nine.
+
+The [validation report](VALIDATION.md) includes commands, tolerances, actual error maxima and conventions. Native Release baseline and final MSVC x64 Debug and Release runs passed 16,873 existing assertions. Final builds with warnings as errors passed 28/28 CTest entries including eighteen examples and the new property probe, plus the installed consumer (1/1). Both builds passed the separate validation driver for 96 seeded trials including 24 Qiskit comparisons, five teleportation inputs and 214 ideal messages. The test tools introduce no public library dependency.
+
+Repeated Fourier transforms exceeded the state acceptance tolerance in some 10,000-step runs. Preserve raw drift measurements. Next is Phase 10. Establish an unoptimized performance baseline before profiling initialization, locality and gate kernels. Recheck numerical results after each change. No release or package approval. MIT unchanged.
+
 # Phase 8 handoff · quantum information protocols
 
 Completed 2026-12-28 local time from Phase 7 main 9957ccc on codex/phase-08-protocols. Resolve this milestone with `git log -1 --format=%H --grep="^feat: reproduce thesis protocols and implement quantum teleportation examples"`. The [CI history](https://github.com/Balalanca/Qudiv/actions) tracks branch and main by SHA across Windows MSVC, Apple Clang, Linux GCC and Clang and Linux sanitizers. Integration requires all nine branch jobs. Phase 7 main passed all nine after a runner retry.

@@ -48,6 +48,10 @@ install(FILES "${eigen_SOURCE_DIR}/COPYING.MPL2" "${eigen_SOURCE_DIR}/COPYING.BS
 
 if(QUDIV_BUILD_TESTS)
     enable_testing()
+    add_executable(validation_probe validation/probe.cpp)
+    target_link_libraries(validation_probe PRIVATE Qudiv::qudiv)
+    qudiv_warnings(validation_probe)
+    add_test(NAME numerical_properties COMMAND validation_probe)
     add_executable(qudiv_tests tests/main.cpp tests/test_register.cpp
         tests/test_stateVector.cpp tests/test_gates.cpp tests/architecture.cpp tests/reference.cpp
         tests/local_gates.cpp tests/multi_qudit.cpp tests/circuits.cpp tests/measurement.cpp tests/analysis.cpp tests/protocols.cpp)

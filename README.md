@@ -4,7 +4,7 @@ Qudiv is a C++20 statevector library for finite-dimensional quantum systems by V
 
 The motivation comes from my University of Pavia thesis [Generalized Superdense Coding in Higher-Dimensional and Multipartite Quantum Systems](https://github.com/Balalanca/Generalized-Superdense-Coding) ([PDF](https://github.com/Balalanca/Generalized-Superdense-Coding/blob/main/thesis/compiled.pdf)). The thesis uses generalized shift and phase operators to encode messages. Qudiv currently implements those local operators and the positive-exponent Fourier transform. Qudiv reproduced [all 214 ideal messages](docs/PROTOCOLS.md) in the thesis reconstruction.
 
-## Phase 8 · Quantum information protocols
+## Phase 9 · Scientific validation
 
 - Checked mixed-radix indexing and metadata independent of state storage
 - Pure states in contiguous complex double precision, with validated initialization and replacement
@@ -18,7 +18,7 @@ The motivation comes from my University of Pavia thesis [Generalized Superdense 
 - [Dense coding](examples/dense_coding.cpp), [qudit teleportation](examples/teleportation.cpp) and [four-level Grover search](examples/grover.cpp)
 - Installable static library, eighteen [examples](examples) and 16,873 numerical and API checks
 
-Storage scales with the product of dimensions. The direct Fourier kernel takes quadratic work per local slice. Python bindings remain planned. Accuracy for large transforms and long sequences remains uncharacterized.
+Storage scales with the product of dimensions. The direct Fourier kernel takes quadratic work per local slice. Python bindings remain planned. [Independent validation](docs/VALIDATION.md) compares small circuits against NumPy and Qiskit. Repeated Fourier gates can exceed the measurement normalization tolerance at large depths.
 
 Build a [qutrit circuit](examples/circuit.cpp) with `qudiv::QuantumCircuit pair({3,3})`, append `pair.f(0).csum(0,1)` and call `pair.run()`. Restore the input with `pair.inverse().run(output)` where output is the returned state.
 

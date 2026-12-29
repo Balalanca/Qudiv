@@ -1,6 +1,6 @@
 # Qudiv development roadmap
 
-Checked items describe implemented work. Phases 1–8 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
+Checked items describe implemented work. Phases 1–9 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
 
 ## 1. Mathematical foundations · complete
 
@@ -64,13 +64,13 @@ Checked items describe implemented work. Phases 1–8 are complete. Each subsequ
 - [x] Derive standard and generalized teleportation corrections.
 - [x] Verify all four marked levels in a Grover search.
 
-## 9. Scientific and mathematical validation · next, planned
+## 9. Scientific and mathematical validation · complete
 
-- [ ] Freeze a provenance-labelled manifest of the thesis reconstruction's 214 ideal cases.
-- [ ] Extend the Phase 8 comparisons with independent validation across the simulator.
-- [ ] Publish discrepancies, tolerance studies and reproducibility instructions separately from historical hardware results.
+- [x] Freeze a provenance-labelled manifest of the thesis reconstruction's 214 ideal cases.
+- [x] Extend the Phase 8 comparisons with independent validation across the simulator.
+- [x] Publish discrepancies, [tolerance studies](VALIDATION.md) and reproducibility instructions separately from historical hardware results.
 
-## 10. Performance engineering · planned
+## 10. Performance engineering · next, planned
 
 - [ ] Benchmark memory, locality and throughput across dimensions and target positions.
 - [ ] Profile before optimizing, then recheck numerical error and regressions.
