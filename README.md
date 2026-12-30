@@ -4,7 +4,7 @@ Qudiv is a C++20 statevector library for finite-dimensional quantum systems by V
 
 The motivation comes from my University of Pavia thesis [Generalized Superdense Coding in Higher-Dimensional and Multipartite Quantum Systems](https://github.com/Balalanca/Generalized-Superdense-Coding) ([PDF](https://github.com/Balalanca/Generalized-Superdense-Coding/blob/main/thesis/compiled.pdf)). The thesis uses generalized shift and phase operators to encode messages. Qudiv currently implements those local operators and the positive-exponent Fourier transform. Qudiv reproduced [all 214 ideal messages](docs/PROTOCOLS.md) in the thesis reconstruction.
 
-## Phase 9 · Scientific validation
+## Phase 10 · Performance engineering
 
 - Checked mixed-radix indexing and metadata independent of state storage
 - Pure states in contiguous complex double precision, with validated initialization and replacement
@@ -16,7 +16,9 @@ The motivation comes from my University of Pavia thesis [Generalized Superdense 
 - [Born probabilities, seeded sampling and projective measurement](docs/MEASUREMENT.md) with classical feedback in [shot circuits](examples/measurement.cpp)
 - [Basis, Bell and GHZ preparation, fidelity, partial traces, Schmidt decomposition and entropy](docs/ANALYSIS.md) with a [qutrit example](examples/analysis.cpp)
 - [Dense coding](examples/dense_coding.cpp), [qudit teleportation](examples/teleportation.cpp) and [four-level Grover search](examples/grover.cpp)
-- Installable static library, eighteen [examples](examples) and 16,873 numerical and API checks
+- Installable static library, eighteen [examples](examples) and 16,945 numerical and API checks
+
+[Kernel benchmarks](docs/PERFORMANCE.md) cover local gates, circuits, measurement and reduced states. Enable them with `-DQUDIV_BUILD_BENCHMARKS=ON`.
 
 Storage scales with the product of dimensions. The direct Fourier kernel takes quadratic work per local slice. Python bindings remain planned. [Independent validation](docs/VALIDATION.md) compares small circuits against NumPy and Qiskit. Repeated Fourier gates can exceed the measurement normalization tolerance at large depths.
 

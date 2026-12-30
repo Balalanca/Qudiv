@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="444" role="img">
+<title>Controlled phase and complete circuit speedup</title>
+<rect width="100%" height="100%" fill="#f7fafc"/>
+<g font-family="sans-serif" fill="#163248" font-size="14">
+<text x="20" y="30" font-size="20" font-weight="bold">Controlled phase and complete circuit speedup</text>
+<text x="20" y="56">Register</text><text x="140" y="56">Operation</text>
+<text x="300" y="56">Before / after time (linear scale)</text>
+<text x="20" y="81">2^8</text><text x="140" y="81">controlled_phase</text>
+<rect x="300" y="68" width="153.44" height="16" fill="#00796f"/>
+<text x="690" y="81">2.15×</text>
+<text x="20" y="109">2^8</text><text x="140" y="109">circuit_4</text>
+<rect x="300" y="96" width="266.49" height="16" fill="#00796f"/>
+<text x="690" y="109">3.73×</text>
+<text x="20" y="137">2^8</text><text x="140" y="137">circuit_32</text>
+<rect x="300" y="124" width="254.75" height="16" fill="#00796f"/>
+<text x="690" y="137">3.56×</text>
+<text x="20" y="165">2^15</text><text x="140" y="165">controlled_phase</text>
+<rect x="300" y="152" width="165.28" height="16" fill="#00796f"/>
+<text x="690" y="165">2.31×</text>
+<text x="20" y="193">2^15</text><text x="140" y="193">circuit_4</text>
+<rect x="300" y="180" width="212.56" height="16" fill="#00796f"/>
+<text x="690" y="193">2.97×</text>
+<text x="20" y="221">2^15</text><text x="140" y="221">circuit_32</text>
+<rect x="300" y="208" width="320.57" height="16" fill="#00796f"/>
+<text x="690" y="221">4.48×</text>
+<text x="20" y="249">3^8</text><text x="140" y="249">controlled_phase</text>
+<rect x="300" y="236" width="171.77" height="16" fill="#00796f"/>
+<text x="690" y="249">2.40×</text>
+<text x="20" y="277">3^8</text><text x="140" y="277">circuit_4</text>
+<rect x="300" y="264" width="214.19" height="16" fill="#00796f"/>
+<text x="690" y="277">2.99×</text>
+<text x="20" y="305">3^8</text><text x="140" y="305">circuit_32</text>
+<rect x="300" y="292" width="348.50" height="16" fill="#00796f"/>
+<text x="690" y="305">4.87×</text>
+<text x="20" y="333">5x2^10x3</text><text x="140" y="333">controlled_phase</text>
+<rect x="300" y="320" width="228.09" height="16" fill="#00796f"/>
+<text x="690" y="333">3.19×</text>
+<text x="20" y="361">5x2^10x3</text><text x="140" y="361">circuit_4</text>
+<rect x="300" y="348" width="365.00" height="16" fill="#00796f"/>
+<text x="690" y="361">5.10×</text>
+<text x="20" y="389">5x2^10x3</text><text x="140" y="389">circuit_32</text>
+<rect x="300" y="376" width="331.74" height="16" fill="#00796f"/>
+<text x="690" y="389">4.64×</text>
+</g></svg>

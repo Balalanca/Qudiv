@@ -82,3 +82,10 @@ configure_package_config_file(cmake/QudivConfig.cmake.in
     "${CMAKE_CURRENT_BINARY_DIR}/QudivConfig.cmake" INSTALL_DESTINATION ${package_dir})
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/QudivConfig.cmake" DESTINATION ${package_dir})
 install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/Qudiv)
+
+option(QUDIV_BUILD_BENCHMARKS "Build single-threaded kernel benchmarks" OFF)
+if(QUDIV_BUILD_BENCHMARKS)
+    add_executable(qudiv_bench benchmarks/kernels.cpp)
+    target_link_libraries(qudiv_bench PRIVATE Qudiv::qudiv)
+    qudiv_warnings(qudiv_bench)
+endif()

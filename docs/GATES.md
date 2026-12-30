@@ -32,7 +32,7 @@ Let $D$ denote total state length, $d$ the target dimension and $\omega = e^{2\p
 |---|---|---|---|---|
 | `IdentityGate(t)` | Leave every amplitude unchanged | Same | $O(1)$ | $O(1)$ |
 | `XGate(t,m)` | Move to $(j+m)\bmod d$ | Opposite shift | $O(D)$ | $O(1)$ |
-| `ZGate(t,n)` | Multiply by $\omega^{nj}$ | Conjugate phase | $O(D)$ | $O(1)$ |
+| `ZGate(t,n)` | Multiply by $\omega^{nj}$ | Conjugate phase | $O(D)$ | $O(d)$ |
 | `FGate(t)` | Output row $k$ has coefficient $\omega^{jk}/\sqrt d$ | Use $-jk$ | $O(Dd)$ | $O(d)$ |
 | `DiagonalGate(t,angles)` | Multiply by $e^{i\theta_j}$ | Negate angles | $O(D)$ | $O(1)$ |
 | `MatrixGate(t,d,u)` | Output row $k$ has coefficient $U_{kj}$ | Conjugate transpose | $O(Dd)$ | $O(d)$ |
@@ -109,7 +109,7 @@ Include `<qudiv/gates/MultiQudit.hpp>`. Both operands must exist and differ. Non
 | `ControlledPhaseGate(c,t)` | Multiply by $\exp(2\pi i ab/d_t)$ | Conjugate phase |
 | `SwapGate(x,y)` | Exchange two equal-radix digits | Same |
 
-A control digit of 3 shifts a qubit by 1 under mixed addition. The control is retained, so even repeated shifts for different values are reversible. The target radix determines the phase denominator. Swapping the roles can change a mixed-dimensional controlled phase. Each specialized gate takes $O(D)$ time with constant scratch. See the [qutrit example](../examples/entangle.cpp).
+A control digit of 3 shifts a qubit by 1 under mixed addition. The control is retained, so even repeated shifts for different values are reversible. The target radix determines the phase denominator. Swapping the roles can change a mixed-dimensional controlled phase. Each specialized gate takes $O(D)$ time. Controlled phase uses $O(d_t)$ temporary roots. The remaining specialized permutations use constant scratch. See the [qutrit example](../examples/entangle.cpp).
 
 ### Ordered joint matrices and explicit controls
 

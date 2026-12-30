@@ -1,7 +1,7 @@
 #include <qudiv/gates/MultiQudit.hpp>
 #include "local.hpp"
 #include "power.hpp"
-#include <numbers>
+#include "roots.hpp"
 #include <stdexcept>
 #include <utility>
 
@@ -45,13 +45,12 @@ void ControlledPhaseGate::apply_kernel(StateVector& state) const {
     const auto& reg = state.getRegister();
     const auto c = targets()[0], t = targets()[1];
     auto values = state.writable();
-    const double angle = (inverse_ ? -2.0 : 2.0) * std::numbers::pi
-                       / static_cast<double>(reg.dimension(t));
+    const auto roots = detail::roots(reg.dimension(t),inverse_);
     detail::for_each_slice(reg, t, [&](auto start, auto step, auto d) {
         const auto a = reg.coordinate(start,c);
         // a*b < d_control*d_target, bounded by the validated register size.
         for (std::size_t b = 1; b < d; ++b)
-            values[start + b*step] *= std::polar(1.0, angle * static_cast<double>((a*b)%d));
+            values[start + b*step] *= roots[(a*b)%d];
     });
 }
 

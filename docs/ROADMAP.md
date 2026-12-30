@@ -1,6 +1,6 @@
 # Qudiv development roadmap
 
-Checked items describe implemented work. Phases 1–9 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
+Checked items describe implemented work. Phases 1–10 are complete. Each subsequent phase needs separate authorization. The future v1.0.0 milestone depends on validation and a distribution decision.
 
 ## 1. Mathematical foundations · complete
 
@@ -70,12 +70,12 @@ Checked items describe implemented work. Phases 1–9 are complete. Each subsequ
 - [x] Extend the Phase 8 comparisons with independent validation across the simulator.
 - [x] Publish discrepancies, [tolerance studies](VALIDATION.md) and reproducibility instructions separately from historical hardware results.
 
-## 10. Performance engineering · next, planned
+## 10. Performance engineering · complete
 
-- [ ] Benchmark memory, locality and throughput across dimensions and target positions.
-- [ ] Profile before optimizing, then recheck numerical error and regressions.
+- [x] [Benchmark](PERFORMANCE.md) memory, locality and throughput across dimensions and target positions.
+- [x] Profile before optimizing, then recheck numerical error and regressions.
 
-## 11. Python bindings · planned
+## 11. Python bindings · next, planned
 
 - [x] Specify ownership, exceptions and NumPy layout for safe state exchange.
 - [ ] Test C++ parity and reproducible Jupyter and Colab examples.

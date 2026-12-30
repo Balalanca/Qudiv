@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.23)
+project(QudivBenchmark LANGUAGES CXX)
+find_package(Qudiv CONFIG REQUIRED)
+add_executable(qudiv_bench kernels.cpp)
+target_link_libraries(qudiv_bench PRIVATE Qudiv::qudiv)

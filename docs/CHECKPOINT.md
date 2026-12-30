@@ -1,3 +1,13 @@
+# Phase 10 handoff · performance engineering
+
+Completed 2026-12-30 local time from Phase 9 main 84200c6 on codex/phase-10-performance. Resolve the milestone with `git log -1 --format=%H --grep="^perf: optimize statevector kernels and establish reproducible benchmarks"`. See [CI history](https://github.com/Balalanca/Qudiv/actions) by SHA for Windows MSVC, Apple Clang, Linux GCC and Clang and sanitizer status. All nine branch jobs are required before integration. Phase 9 main passed all nine on attempt five.
+
+The [report](PERFORMANCE.md) includes paired timings, profiler rationale, memory tradeoffs, drift and commands. Root tables and qubit specializations preserve the public API and mathematical signs. Measured 32-gate speedups ranged from 3.56× to 4.87×. Larger systems remain uncharacterized. Some long sequences still exceed measurement tolerance.
+
+Release baseline passed 16,873 assertions. Local MSVC x64 Debug and Release with warnings as errors passed 16,945 assertions including 72 new checks, 28/28 CTest entries including eighteen examples, installed consumer 1/1 and the [NumPy and Qiskit suite](VALIDATION.md) including all 214 thesis cases.
+
+Next is Phase 11. Begin with native Python bindings, ownership and NumPy layout. Preserve the C++ package and validation paths. MIT unchanged. No release or package publication approved.
+
 # Phase 9 handoff · scientific validation
 
 Completed 2026-12-29 local time from Phase 8 main 161e081 on codex/phase-09-validation. Resolve the milestone with `git log -1 --format=%H --grep="^test: establish comprehensive scientific and numerical validation suite"`. Check [Actions](https://github.com/Balalanca/Qudiv/actions) by SHA for Windows MSVC, Apple Clang, Linux GCC and Clang and sanitizer results. Integration requires all nine branch jobs. Phase 8 main passed all nine.

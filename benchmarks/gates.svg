@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="556" role="img">
+<title>Gate speedup by wire position</title>
+<rect width="100%" height="100%" fill="#f7fafc"/>
+<g font-family="sans-serif" fill="#163248" font-size="14">
+<text x="20" y="30" font-size="20" font-weight="bold">Gate speedup by wire position</text>
+<text x="20" y="56">Register</text><text x="140" y="56">Operation</text>
+<text x="300" y="56">Before / after time (linear scale)</text>
+<text x="20" y="81">2^8</text><text x="140" y="81">Z_first</text>
+<rect x="300" y="68" width="365.00" height="16" fill="#00796f"/>
+<text x="690" y="81">35.61×</text>
+<text x="20" y="109">2^8</text><text x="140" y="109">F_first</text>
+<rect x="300" y="96" width="223.63" height="16" fill="#00796f"/>
+<text x="690" y="109">21.82×</text>
+<text x="20" y="137">2^8</text><text x="140" y="137">Z_last</text>
+<rect x="300" y="124" width="110.33" height="16" fill="#00796f"/>
+<text x="690" y="137">10.76×</text>
+<text x="20" y="165">2^8</text><text x="140" y="165">F_last</text>
+<rect x="300" y="152" width="154.43" height="16" fill="#00796f"/>
+<text x="690" y="165">15.07×</text>
+<text x="20" y="193">2^15</text><text x="140" y="193">Z_first</text>
+<rect x="300" y="180" width="252.23" height="16" fill="#00796f"/>
+<text x="690" y="193">24.61×</text>
+<text x="20" y="221">2^15</text><text x="140" y="221">F_first</text>
+<rect x="300" y="208" width="301.03" height="16" fill="#00796f"/>
+<text x="690" y="221">29.37×</text>
+<text x="20" y="249">2^15</text><text x="140" y="249">Z_last</text>
+<rect x="300" y="236" width="127.52" height="16" fill="#00796f"/>
+<text x="690" y="249">12.44×</text>
+<text x="20" y="277">2^15</text><text x="140" y="277">F_last</text>
+<rect x="300" y="264" width="155.25" height="16" fill="#00796f"/>
+<text x="690" y="277">15.15×</text>
+<text x="20" y="305">3^8</text><text x="140" y="305">Z_first</text>
+<rect x="300" y="292" width="151.37" height="16" fill="#00796f"/>
+<text x="690" y="305">14.77×</text>
+<text x="20" y="333">3^8</text><text x="140" y="333">F_first</text>
+<rect x="300" y="320" width="68.64" height="16" fill="#00796f"/>
+<text x="690" y="333">6.70×</text>
+<text x="20" y="361">3^8</text><text x="140" y="361">Z_last</text>
+<rect x="300" y="348" width="56.35" height="16" fill="#00796f"/>
+<text x="690" y="361">5.50×</text>
+<text x="20" y="389">3^8</text><text x="140" y="389">F_last</text>
+<rect x="300" y="376" width="67.41" height="16" fill="#00796f"/>
+<text x="690" y="389">6.58×</text>
+<text x="20" y="417">5x2^10x3</text><text x="140" y="417">Z_first</text>
+<rect x="300" y="404" width="178.24" height="16" fill="#00796f"/>
+<text x="690" y="417">17.39×</text>
+<text x="20" y="445">5x2^10x3</text><text x="140" y="445">F_first</text>
+<rect x="300" y="432" width="93.66" height="16" fill="#00796f"/>
+<text x="690" y="445">9.14×</text>
+<text x="20" y="473">5x2^10x3</text><text x="140" y="473">Z_last</text>
+<rect x="300" y="460" width="85.27" height="16" fill="#00796f"/>
+<text x="690" y="473">8.32×</text>
+<text x="20" y="501">5x2^10x3</text><text x="140" y="501">F_last</text>
+<rect x="300" y="488" width="66.44" height="16" fill="#00796f"/>
+<text x="690" y="501">6.48×</text>
+</g></svg>

@@ -94,6 +94,24 @@ void Suite::local_gates() {
         check(near(forward,reference_rows(input,d,suffix,matrix,false)), label + " double adjoint");
     };
 
+    // Exercise both halves of the root table and the even midpoint on strided data.
+    std::mt19937 table_engine(1010);
+    for (Index d : {16u,31u}) {
+        Data transform(d*d), clock(d*d);
+        const auto size = static_cast<double>(d);
+        for (Index j = 0; j < d; ++j) {
+            clock[j*d+j] = std::polar(1.0,-6*pi*static_cast<double>(j)/size);
+            for (Index k = 0; k < d; ++k)
+                transform[k*d+j] = std::polar(1/std::sqrt(size),2*pi*static_cast<double>(k*j)/size);
+        }
+        for (const auto& layout : layouts(d)) {
+            const QuantumRegister reg(layout.dims);
+            const auto input = random_state(reg.total_dimension(),table_engine);
+            verify(FGate(layout.target),reg,input,layout.suffix,transform,"large Fourier");
+            verify(ZGate(layout.target,-3),reg,input,layout.suffix,clock,"large clock");
+        }
+    }
+
     for (Index d : {2u,3u,4u,5u,6u,7u}) {
         const auto dim = static_cast<Power>(d);
         const double size = static_cast<double>(d);

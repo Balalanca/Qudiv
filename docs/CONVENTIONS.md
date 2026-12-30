@@ -78,3 +78,7 @@ Standard labels are phase then shift. Generalized pair labels are shift then pha
 ## Independent comparisons
 
 For n qubits map wire t to Qiskit wire n−1−t and keep the flat vector in place. NumPy uses row-major tensors in Qudiv order. The [validation report](VALIDATION.md) distinguishes short-circuit absolute error, global phase, statistical fluctuations and long-run drift. The 1e-10 drift regression ceiling does not relax the 1e-12 state acceptance limit.
+
+## Numerical kernels
+
+The direct Fourier kernel indexes roots by modular addition, with conjugate pairs and an exact real midpoint for even radices. Dimension two uses the normalized sum and difference for both directions. Clock and controlled-phase gates share the root convention. These algebraically equivalent operations can change floating-point residuals. The [performance report](PERFORMANCE.md) records new measurements against the [Phase 9 baseline](VALIDATION.md).

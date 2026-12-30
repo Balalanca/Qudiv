@@ -2,7 +2,7 @@
 #include "local.hpp"
 #include "power.hpp"
 #include <cmath>
-#include <numbers>
+#include "roots.hpp"
 
 namespace qudiv {
 
@@ -18,15 +18,23 @@ void ZGate::apply_kernel(StateVector& state) const {
     const auto dimension = state.getRegister().dimension(target);
     const auto shift = detail::residue(power_, dimension, inverse_);
     if (shift == 0) return;
-    const double angle = 2.0 * std::numbers::pi / static_cast<double>(dimension);
-    detail::for_each_slice(state.getRegister(), target, [&](auto start, auto step, auto d) {
-        // Accumulate j * shift modulo d without multiplying large indices.
+    if (dimension == 2) {
+        detail::for_each_slice(state.getRegister(), target, [&](auto start, auto step, auto) {
+            values[start+step] = -values[start+step];
+        });
+        return;
+    }
+    const auto roots = detail::roots(dimension,false);
+    const auto step = state.getRegister().stride(target);
+    // Each run of step consecutive amplitudes shares the same digit.
+    for (std::size_t base = 0; base < values.size(); base += dimension*step) {
         auto exponent = shift;
-        for (std::size_t j = 1; j < d; ++j) {
-            values[start + j * step] *= std::polar(1.0, angle * static_cast<double>(exponent));
-            exponent = detail::add_mod(exponent, shift, d);
+        for (std::size_t j = 1; j < dimension; ++j) {
+            const auto factor = roots[exponent];
+            for (auto& value : values.subspan(base+j*step,step)) value *= factor;
+            exponent = detail::add_mod(exponent,shift,dimension);
         }
-    });
+    }
 }
 
 } // namespace qudiv

@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased · Phase 9
+## Unreleased · Phase 10
+
+- Reused phase factors in Fourier, clock and controlled-phase operations. Added in-place dimension-two Fourier and clock paths.
+- Added an optional benchmark, before and after results, and 72 reference checks at dimensions 16 and 31. Clock and controlled phase can now use temporary storage linear in the target dimension.
+
+## Phase 9
 
 - Added seeded native property checks, NumPy and Qiskit reference comparisons, a frozen ideal message manifest and a numerical drift report.
 - Added Linux Release reference validation. The library API and normalization policy are unchanged.
