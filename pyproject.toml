@@ -1,0 +1,31 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=3.0,<4"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "qudiv"
+version = "0.1.0.dev0"
+description = "Native C++20 statevector simulation for mixed-dimensional quantum registers"
+authors = [{name = "Victor Militaru"}]
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.urls]
+Repository = "https://github.com/Balalanca/Qudiv"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "nbclient", "ipykernel"]
+
+[tool.scikit-build]
+cmake.version = ">=3.23"
+wheel.packages = ["python/qudiv"]
+install.components = ["python"]
+sdist.include = ["python/**", "include/**", "src/**", "cmake/**", "notebooks/**"]
+sdist.exclude = ["build/**", "dist/**", "**/__pycache__/**"]
+
+[tool.scikit-build.cmake.define]
+QUDIV_BUILD_PYTHON = "ON"
+QUDIV_BUILD_TESTS = "OFF"
+QUDIV_BUILD_EXAMPLES = "OFF"

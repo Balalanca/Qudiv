@@ -1,3 +1,13 @@
+# Phase 11 handoff · Python bindings
+
+2026-12-31 local development on codex/phase-11-python from Phase 10 main 3de023a (nine green jobs). Resolve the milestone with `git log -1 --format=%H --grep="^feat: expose native simulation engine through Python and NumPy bindings"`. Check [Actions](https://github.com/Balalanca/Qudiv/actions) by branch and SHA for all nine jobs before integration and again on main.
+
+The [Python guide](PYTHON.md) covers installation, API, memory ownership and reproduction. The optional module wraps the existing engine without changing C++ interfaces. Copies protect state invariants at a memory cost. Existing floating-point and state size limits remain. No release, package upload or licensing change.
+
+Windows MSVC Debug and Release each passed 28 CTest entries including 18 examples, 16,945 assertions, the installed consumer and [reference validation](VALIDATION.md) including 214 messages. CPython 3.13.5 passed 19 pytest cases, 96 native comparisons and two local Jupyter notebooks using the wheel built from source distribution with preinstalled build requirements. Linux GCC Release CI adds isolated packaging and Python checks. Other Python versions and Google Colab remain unverified.
+
+Phase 12 starts by defining the supported qubit import/export subset for Qiskit, including wire reversal, classical order, global phase and explicit rejection of unsupported features. The existing Qiskit oracle only checks numerical results.
+
 # Phase 10 handoff · performance engineering
 
 Completed 2026-12-30 local time from Phase 9 main 84200c6 on codex/phase-10-performance. Resolve the milestone with `git log -1 --format=%H --grep="^perf: optimize statevector kernels and establish reproducible benchmarks"`. See [CI history](https://github.com/Balalanca/Qudiv/actions) by SHA for Windows MSVC, Apple Clang, Linux GCC and Clang and sanitizer status. All nine branch jobs are required before integration. Phase 9 main passed all nine on attempt five.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Phase 11
+
+- Added optional Python bindings, NumPy snapshots, wheel and source builds, native parity tests and two executable notebooks.
+
 ## Unreleased · Phase 10
 
 - Reused phase factors in Fourier, clock and controlled-phase operations. Added in-place dimension-two Fourier and clock paths.

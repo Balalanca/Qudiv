@@ -82,3 +82,7 @@ For n qubits map wire t to Qiskit wire n−1−t and keep the flat vector in pla
 ## Numerical kernels
 
 The direct Fourier kernel indexes roots by modular addition, with conjugate pairs and an exact real midpoint for even radices. Dimension two uses the normalized sum and difference for both directions. Clock and controlled-phase gates share the root convention. These algebraically equivalent operations can change floating-point residuals. The [performance report](PERFORMANCE.md) records new measurements against the [Phase 9 baseline](VALIDATION.md).
+
+## Python arrays
+
+The [Python interface](PYTHON.md) preserves native digit order and phase conventions. Reshape amplitudes to register dimensions in NumPy C order. Inputs copy into validated native storage. Returned complex128 amplitudes and density matrices and float64 probabilities are writable snapshots. Invalid numerical inputs raise ValueError.
